@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Login - AI Health Assistant</title>
+
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+
+    <!-- ==========================================
+         LOGIN-ONLY PASSWORD VALIDATION STYLES
+         ========================================== -->
+
+    <style>
+
+        #loginPasswordRules {
+
+            margin-top: 10px;
+            margin-bottom: 15px;
+
+            padding: 12px 14px;
+
+            border-radius: 12px;
+
+            background:
+                rgba(255, 255, 255, 0.04);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.08);
+
+            font-size: 13px;
+
+            line-height: 1.8;
+        }
+
+
+        .login-password-rule {
+
+            transition:
+                0.2s ease;
+        }
+
+
+        .login-password-rule.invalid {
+
+            color:
+                #ff6b6b;
+        }
+
+
+        .login-password-rule.valid {
+
+            color:
+                #16a6a1;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="auth-page">
+
+
+        <div class="auth-box">
+
+
+            <!-- ==========================================
+                 LOGO
+                 ========================================== -->
+
+            <div class="auth-logo">
+                🤖
+            </div>
+
+
+            <!-- ==========================================
+                 TITLE
+                 ========================================== -->
+
+            <h1>
+                Welcome Back
+            </h1>
+
+
+            <p>
+                Login to your AI Health Assistant
+            </p>
+
+
+            <!-- ==========================================
+                 LOGIN FORM
+                 ========================================== -->
+
+            <form id="loginForm">
+
+
+                <!-- ======================================
+                     EMAIL
+                     ====================================== -->
+
+                <label for="email">
+                    Email Address
+                </label>
+
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+
+
+                <!-- ======================================
+                     PASSWORD
+                     ====================================== -->
+
+                <label for="password">
+                    Password
+                </label>
+
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    minlength="8"
+                    maxlength="64"
+                    autocomplete="current-password"
+                    required
+                >
+
+
+                <!-- ======================================
+                     PASSWORD REQUIREMENTS
+                     ====================================== -->
+
+                <div id="loginPasswordRules">
+
+
+                    <div
+                        id="loginRuleLength"
+                        class="login-password-rule invalid"
+                    >
+                        ❌ 8–64 characters
+                    </div>
+
+
+                    <div
+                        id="loginRuleUpper"
+                        class="login-password-rule invalid"
+                    >
+                        ❌ One uppercase letter
+                    </div>
+
+
+                    <div
+                        id="loginRuleLower"
+                        class="login-password-rule invalid"
+                    >
+                        ❌ One lowercase letter
+                    </div>
+
+
+                    <div
+                        id="loginRuleNumber"
+                        class="login-password-rule invalid"
+                    >
+                        ❌ One number
+                    </div>
+
+
+                    <div
+                        id="loginRuleSpecial"
+                        class="login-password-rule invalid"
+                    >
+                        ❌ One special character
+                    </div>
+
+
+                    <div
+                        id="loginRuleSpace"
+                        class="login-password-rule invalid"
+                    >
+                        ❌ No spaces
+                    </div>
+
+
+                </div>
+
+
+                <!-- ======================================
+                     LOGIN OPTIONS
+                     ====================================== -->
+
+                <div class="form-options">
+
+
+                    <label class="remember">
+
+                        <input
+                            type="checkbox"
+                            id="rememberMe"
+                        >
+
+                        <span>
+                            Remember me
+                        </span>
+
+                    </label>
+
+
+                    <a href="forgot_password.html">
+                        Forgot Password?
+                    </a>
+
+
+                </div>
+
+
+                <!-- ======================================
+                     LOGIN BUTTON
+                     ====================================== -->
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                >
+                    Login
+                </button>
+
+
+            </form>
+
+
+            <!-- ==========================================
+                 SIGNUP LINK
+                 ========================================== -->
+
+            <p class="signup-text">
+
+                Don't have an account?
+
+                <a href="signup.html">
+                    Create Account
+                </a>
+
+            </p>
+
+
+            <!-- ==========================================
+                 BACK HOME
+                 ========================================== -->
+
+            <a
+                href="index.html"
+                class="back-home"
+            >
+                ← Back to Home
+            </a>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         LOGIN SCRIPT
+         ========================================== -->
+
+    <script>
+
+    // ==========================================
+    // ELEMENTS
+    // ==========================================
+
+    const loginForm =
+        document.getElementById("loginForm");
+
+    const loginPassword =
+        document.getElementById("password");
+
+    const loginEmail =
+        document.getElementById("email");
+
+
+    // ==========================================
+    // UPDATE PASSWORD RULE
+    // ==========================================
+
+    function updateLoginPasswordRule(
+        elementId,
+        isValid,
+        text
+    ) {
+
+        const element =
+            document.getElementById(elementId);
+
+        if (!element) {
+            return;
+        }
+
+        if (isValid) {
+
+            element.textContent =
+                "✓ " + text;
+
+            element.classList.remove("invalid");
+            element.classList.add("valid");
+
+        } else {
+
+            element.textContent =
+                "❌ " + text;
+
+            element.classList.remove("valid");
+            element.classList.add("invalid");
+        }
+    }
+
+
+    // ==========================================
+    // PASSWORD VALIDATION
+    // ==========================================
+
+    function checkLoginPasswordRules() {
+
+        const password =
+            loginPassword.value;
+
+        const validLength =
+            password.length >= 8 &&
+            password.length <= 64;
+
+        const hasUppercase =
+            /[A-Z]/.test(password);
+
+        const hasLowercase =
+            /[a-z]/.test(password);
+
+        const hasNumber =
+            /[0-9]/.test(password);
+
+        const hasSpecial =
+            /[^A-Za-z0-9\s]/.test(password);
+
+        const hasNoSpaces =
+            !/\s/.test(password);
+
+
+        updateLoginPasswordRule(
+            "loginRuleLength",
+            validLength,
+            "8–64 characters"
+        );
+
+        updateLoginPasswordRule(
+            "loginRuleUpper",
+            hasUppercase,
+            "One uppercase letter"
+        );
+
+        updateLoginPasswordRule(
+            "loginRuleLower",
+            hasLowercase,
+            "One lowercase letter"
+        );
+
+        updateLoginPasswordRule(
+            "loginRuleNumber",
+            hasNumber,
+            "One number"
+        );
+
+        updateLoginPasswordRule(
+            "loginRuleSpecial",
+            hasSpecial,
+            "One special character"
+        );
+
+        updateLoginPasswordRule(
+            "loginRuleSpace",
+            hasNoSpaces,
+            "No spaces"
+        );
+
+
+        return (
+            validLength &&
+            hasUppercase &&
+            hasLowercase &&
+            hasNumber &&
+            hasSpecial &&
+            hasNoSpaces
+        );
+    }
+
+
+    // ==========================================
+    // LIVE PASSWORD CHECK
+    // ==========================================
+
+    loginPassword.addEventListener(
+        "input",
+        function() {
+
+            checkLoginPasswordRules();
+
+        }
+    );
+
+
+    // ==========================================
+    // LOGIN
+    // ==========================================
+
+    loginForm.addEventListener(
+        "submit",
+        function(event) {
+
+            event.preventDefault();
+
+
+            // --------------------------------------
+            // GET INPUT
+            // --------------------------------------
+
+            const email =
+                loginEmail.value
+                    .trim()
+                    .toLowerCase();
+
+            const password =
+                loginPassword.value;
+
+
+            // --------------------------------------
+            // EMPTY CHECK
+            // --------------------------------------
+
+            if (!email || !password) {
+
+                alert(
+                    "Please enter your email and password."
+                );
+
+                return;
+            }
+
+
+            // --------------------------------------
+            // PASSWORD FORMAT CHECK
+            // --------------------------------------
+
+            if (!checkLoginPasswordRules()) {
+
+                alert(
+                    "Invalid password. Your password must contain 8–64 characters, an uppercase letter, a lowercase letter, a number, and a special character, with no spaces."
+                );
+
+                loginPassword.focus();
+
+                return;
+            }
+
+
+            // ======================================
+            // GET MULTIPLE ACCOUNTS
+            // ======================================
+
+            let accounts = [];
+
+            try {
+
+                accounts =
+                    JSON.parse(
+                        localStorage.getItem(
+                            "accounts"
+                        ) || "[]"
+                    );
+
+            } catch (error) {
+
+                accounts = [];
+            }
+
+
+            if (!Array.isArray(accounts)) {
+                accounts = [];
+            }
+
+
+            // ======================================
+            // FIND ACCOUNT IN MULTIPLE ACCOUNTS
+            // ======================================
+
+            let matchedAccount =
+                accounts.find(
+                    function(account) {
+
+                        if (
+                            !account ||
+                            !account.email
+                        ) {
+                            return false;
+                        }
+
+                        return (
+                            account.email
+                                .trim()
+                                .toLowerCase() ===
+                            email &&
+
+                            account.password ===
+                            password
+                        );
+
+                    }
+                );
+
+
+            // ======================================
+            // FALLBACK TO OLD ACCOUNT SYSTEM
+            // ======================================
+            // This allows accounts created with
+            // the older version of the application
+            // to continue working.
+            // ======================================
+
+            if (!matchedAccount) {
+
+                const oldEmail =
+                    (
+                        localStorage.getItem(
+                            "userEmail"
+                        ) || ""
+                    )
+                    .trim()
+                    .toLowerCase();
+
+
+                const oldPassword =
+                    localStorage.getItem(
+                        "userPassword"
+                    ) || "";
+
+
+                const oldName =
+                    localStorage.getItem(
+                        "userName"
+                    ) || "";
+
+
+                if (
+                    email === oldEmail &&
+                    password === oldPassword
+                ) {
+
+                    matchedAccount = {
+
+                        name:
+                            oldName,
+
+                        email:
+                            oldEmail,
+
+                        password:
+                            oldPassword
+
+                    };
+
+
+                    // Save old account into
+                    // the new multiple-account system
+
+                    const alreadyExists =
+                        accounts.some(
+                            function(account) {
+
+                                return (
+                                    account &&
+                                    account.email &&
+                                    account.email
+                                        .trim()
+                                        .toLowerCase() ===
+                                    oldEmail
+                                );
+
+                            }
+                        );
+
+
+                    if (!alreadyExists) {
+
+                        accounts.push(
+                            matchedAccount
+                        );
+
+                        localStorage.setItem(
+                            "accounts",
+                            JSON.stringify(
+                                accounts
+                            )
+                        );
+                    }
+                }
+            }
+
+
+            // ======================================
+            // NO MATCH
+            // ======================================
+
+            if (!matchedAccount) {
+
+                alert(
+                    "Invalid email or password."
+                );
+
+                return;
+            }
+
+
+            // ======================================
+            // LOGIN SUCCESS
+            // ======================================
+
+            localStorage.setItem(
+                "userName",
+                matchedAccount.name || ""
+            );
+
+
+            localStorage.setItem(
+                "userEmail",
+                matchedAccount.email
+            );
+
+
+            localStorage.setItem(
+                "userPassword",
+                matchedAccount.password
+            );
+
+
+            localStorage.setItem(
+                "loggedIn",
+                "true"
+            );
+
+
+            // ======================================
+            // REMEMBER ME
+            // ======================================
+
+            const rememberMe =
+                document.getElementById(
+                    "rememberMe"
+                );
+
+
+            if (
+                rememberMe &&
+                rememberMe.checked
+            ) {
+
+                localStorage.setItem(
+                    "rememberLogin",
+                    "true"
+                );
+
+            } else {
+
+                localStorage.removeItem(
+                    "rememberLogin"
+                );
+            }
+
+
+            // ======================================
+            // GO TO DASHBOARD
+            // ======================================
+
+            window.location.href =
+                "dashboard.html";
+
+        }
+    );
+
+
+    // ==========================================
+    // INITIAL PASSWORD STATE
+    // ==========================================
+
+    checkLoginPasswordRules();
+
+</script>
+
+
+</body>
+
+</html>

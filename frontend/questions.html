@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Questions - AI Health Assistant</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .assessment-box form {
+            display: block !important;
+        }
+
+        .assessment-box form > label,
+        .assessment-box form > select,
+        .assessment-box form > textarea,
+        .assessment-box form > .severity-options {
+            display: block;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+
+        /* ==========================================
+           PROGRESS STEPS
+           NUMBER + TEXT INSIDE SAME CIRCLE
+           ========================================== */
+
+        .progress {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+        }
+
+        .progress-step {
+            position: relative !important;
+            z-index: 2 !important;
+
+            width: 90px !important;
+            height: 90px !important;
+            min-width: 90px !important;
+
+            border-radius: 50% !important;
+
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+
+            text-align: center !important;
+            gap: 4px !important;
+
+            box-sizing: border-box !important;
+        }
+
+        .progress-step span {
+            position: static !important;
+            transform: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: block !important;
+        }
+
+        .progress-step span:first-child {
+            font-size: 18px !important;
+            font-weight: 800 !important;
+            line-height: 1 !important;
+        }
+
+        .progress-step span:last-child {
+            font-size: 13px !important;
+            font-weight: 700 !important;
+            line-height: 1.1 !important;
+            white-space: nowrap !important;
+        }
+
+        .progress-line {
+            flex: 1 !important;
+            position: relative !important;
+            z-index: 1 !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        🤖 AI Health Assistant
+    </div>
+
+    <nav>
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="dashboard.html">
+            Dashboard
+        </a>
+
+        <a href="history.html">
+            History
+        </a>
+
+        <a href="profile.html">
+            Profile
+        </a>
+    </nav>
+
+</header>
+
+
+<main class="assessment-page">
+
+    <div class="assessment-header">
+
+        <h1>
+            🤖 AI Follow-up Questions
+        </h1>
+
+        <p>
+            Based on your symptoms, AI will ask a few smart questions
+            to better understand your condition.
+        </p>
+
+    </div>
+
+
+    <div class="assessment-box">
+
+        <div class="progress">
+
+            <div class="progress-step">
+
+                <span>
+                    1
+                </span>
+
+                <span>
+                    Symptoms
+                </span>
+
+            </div>
+
+
+            <div class="progress-line"></div>
+
+
+            <div class="progress-step active">
+
+                <span>
+                    2
+                </span>
+
+                <span>
+                    Questions
+                </span>
+
+            </div>
+
+
+            <div class="progress-line"></div>
+
+
+            <div class="progress-step">
+
+                <span>
+                    3
+                </span>
+
+                <span>
+                    Analysis
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <p id="userSymptoms"></p>
+
+
+        <form id="followUpForm">
+
+            <h2>
+                Let's understand your symptoms better 🩺
+            </h2>
+
+
+            <!-- START TIME -->
+
+            <label for="startTime">
+                When did the symptoms start?
+            </label>
+
+            <select
+                id="startTime"
+                name="startTime"
+                required
+            >
+
+                <option
+                    value=""
+                    selected
+                    disabled
+                >
+                    Select an option
+                </option>
+
+                <option value="today">
+                    Today
+                </option>
+
+                <option value="1-2">
+                    1–2 days ago
+                </option>
+
+                <option value="3-7">
+                    3–7 days ago
+                </option>
+
+                <option value="week">
+                    More than a week ago
+                </option>
+
+            </select>
+
+
+            <!-- SYMPTOM CHANGE -->
+
+            <label for="symptomChange">
+                Are your symptoms getting better or worse?
+            </label>
+
+            <select
+                id="symptomChange"
+                name="symptomChange"
+                required
+            >
+
+                <option value="">
+                    Select an option
+                </option>
+
+                <option value="better">
+                    Getting better
+                </option>
+
+                <option value="same">
+                    Staying the same
+                </option>
+
+                <option value="worse">
+                    Getting worse
+                </option>
+
+            </select>
+
+
+            <!-- FEVER -->
+
+            <label>
+                Do you have fever?
+            </label>
+
+            <div class="severity-options">
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="fever"
+                        value="yes"
+                        required
+                    >
+
+                    <span>
+                        Yes
+                    </span>
+
+                </label>
+
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="fever"
+                        value="no"
+                    >
+
+                    <span>
+                        No
+                    </span>
+
+                </label>
+
+            </div>
+
+
+            <!-- OTHER SYMPTOMS -->
+
+            <label for="otherSymptoms">
+                Do you have any other symptoms?
+            </label>
+
+            <textarea
+                id="otherSymptoms"
+                name="otherSymptoms"
+                rows="4"
+                placeholder="Example: vomiting, dizziness, cough..."
+            ></textarea>
+
+
+            <!-- MEDICINE -->
+
+            <label for="medicineTaken">
+                Have you taken any medicine for these symptoms?
+            </label>
+
+            <select
+                id="medicineTaken"
+                name="medicineTaken"
+                required
+            >
+
+                <option value="">
+                    Select an option
+                </option>
+
+                <option value="yes">
+                    Yes
+                </option>
+
+                <option value="no">
+                    No
+                </option>
+
+            </select>
+
+
+            <!-- BUTTONS -->
+
+            <div class="assessment-actions">
+
+                <a
+                    href="assessment.html"
+                    class="secondary-btn"
+                >
+                    ← Back
+                </a>
+
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    id="analysisBtn"
+                    onclick="saveFollowUpData();"
+                >
+                    Continue to AI Analysis →
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- PRIVACY -->
+
+    <div class="assessment-note">
+
+        <strong>
+            🔒 Privacy & Safety
+        </strong>
+
+        <p>
+            These questions help the AI provide better educational
+            health guidance. This system does not provide a medical diagnosis.
+        </p>
+
+    </div>
+
+</main>
+
+
+<footer>
+
+    <p>
+        © 2026 AI Health Assistant
+    </p>
+
+    <p>
+        For educational purposes only. Consult a qualified healthcare
+        professional for medical advice.
+    </p>
+
+</footer>
+
+
+<script src="js/script.js"></script>
+
+
+<script>
+
+/* =========================================================
+   SHOW CURRENT SYMPTOMS
+   ========================================================= */
+
+const currentSymptoms =
+    localStorage.getItem("userSymptoms");
+
+
+if (currentSymptoms) {
+
+    document.getElementById("userSymptoms").innerText =
+        "Your symptoms: " + currentSymptoms;
+
+}
+else {
+
+    document.getElementById("userSymptoms").innerText =
+        "No symptoms were entered.";
+
+}
+
+
+/* =========================================================
+   SAVE FOLLOW-UP DATA + CALL GEMINI
+   ========================================================= */
+
+async function saveFollowUpData() {
+
+    const button =
+        document.getElementById("analysisBtn");
+
+
+    /* =====================================================
+       GET CURRENT ASSESSMENT DATA
+       ===================================================== */
+
+    const symptoms =
+        localStorage.getItem("userSymptoms") || "";
+
+    const age =
+        localStorage.getItem("assessmentAge") ||
+        localStorage.getItem("userAge") ||
+        "";
+
+    const gender =
+        localStorage.getItem("assessmentGender") ||
+        localStorage.getItem("userGender") ||
+        "";
+
+    const duration =
+        localStorage.getItem("durationDisplay") ||
+        localStorage.getItem("assessmentDuration") ||
+        localStorage.getItem("symptomDuration") ||
+        "";
+
+    const severity =
+        localStorage.getItem("severityDisplay") ||
+        localStorage.getItem("assessmentSeverity") ||
+        localStorage.getItem("symptomSeverity") ||
+        "";
+
+
+    /* =====================================================
+       VALIDATE MAIN SYMPTOMS
+       ===================================================== */
+
+    if (!symptoms.trim()) {
+
+        alert(
+            "No symptoms were found. Please go back and enter your symptoms."
+        );
+
+        return;
+    }
+
+
+    /* =====================================================
+       GET FOLLOW-UP ANSWERS
+       ===================================================== */
+
+    const startTime =
+        document.getElementById("startTime").value;
+
+    const symptomChange =
+        document.getElementById("symptomChange").value;
+
+    const feverElement =
+        document.querySelector(
+            'input[name="fever"]:checked'
+        );
+
+    const fever =
+        feverElement
+            ? feverElement.value
+            : "";
+
+    const otherSymptoms =
+        document.getElementById("otherSymptoms").value.trim();
+
+    const medicineTaken =
+        document.getElementById("medicineTaken").value;
+
+
+    /* =====================================================
+       VALIDATION
+       ===================================================== */
+
+    if (!startTime) {
+
+        alert(
+            "Please select when your symptoms started."
+        );
+
+        return;
+    }
+
+
+    if (!symptomChange) {
+
+        alert(
+            "Please select whether your symptoms are getting better or worse."
+        );
+
+        return;
+    }
+
+
+    if (!fever) {
+
+        alert(
+            "Please select whether you have fever."
+        );
+
+        return;
+    }
+
+
+    if (!medicineTaken) {
+
+        alert(
+            "Please select whether you have taken any medicine."
+        );
+
+        return;
+    }
+
+
+    /* =====================================================
+       SAVE FOLLOW-UP ANSWERS
+       ===================================================== */
+
+    localStorage.setItem(
+        "startTime",
+        startTime
+    );
+
+    localStorage.setItem(
+        "symptomChange",
+        symptomChange
+    );
+
+    localStorage.setItem(
+        "fever",
+        fever
+    );
+
+    localStorage.setItem(
+        "otherSymptoms",
+        otherSymptoms
+    );
+
+    localStorage.setItem(
+        "medicineTaken",
+        medicineTaken
+    );
+
+
+    /* =====================================================
+       IMPORTANT:
+       REMOVE OLD GEMINI RESULT
+       
+       This prevents an old assessment such as
+       "sore throat/pharyngitis" from appearing for
+       a new assessment such as "back pain".
+       ===================================================== */
+
+    localStorage.removeItem("aiAnalysis");
+
+
+    /* =====================================================
+       SHOW LOADING STATE
+       ===================================================== */
+
+    button.disabled = true;
+
+    button.innerText =
+        "🤖 AI is analyzing your symptoms...";
+
+
+    try {
+
+        /* =================================================
+           SEND CURRENT ASSESSMENT TO FLASK + GEMINI
+           ================================================= */
+
+        const response =
+            await fetch(
+                "http://127.0.0.1:5000/api/analyze",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        symptoms: symptoms,
+
+                        age: age,
+
+                        gender: gender,
+
+                        duration: duration,
+
+                        severity: severity,
+
+                        fever: fever,
+
+                        symptomChange: symptomChange,
+
+                        otherSymptoms: otherSymptoms,
+
+                        medicineTaken: medicineTaken
+
+                    })
+                }
+            );
+
+
+        /* =================================================
+           CHECK SERVER RESPONSE
+           ================================================= */
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Backend returned HTTP " +
+                response.status
+            );
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        /* =================================================
+           CHECK GEMINI RESULT
+           ================================================= */
+
+        if (
+            !data ||
+            !data.success ||
+            !data.analysis
+        ) {
+
+            throw new Error(
+                data && data.error
+                    ? data.error
+                    : "No AI analysis was returned."
+            );
+
+        }
+
+
+        /* =================================================
+           SAVE FRESH GEMINI RESPONSE
+           ================================================= */
+
+        localStorage.setItem(
+            "aiAnalysis",
+            data.analysis
+        );
+
+
+        /* =================================================
+           DEBUG
+           ================================================= */
+
+        console.log(
+            "CURRENT SYMPTOMS SENT TO GEMINI:",
+            symptoms
+        );
+
+        console.log(
+            "AGE SENT TO GEMINI:",
+            age
+        );
+
+        console.log(
+            "GENDER SENT TO GEMINI:",
+            gender
+        );
+
+        console.log(
+            "DURATION SENT TO GEMINI:",
+            duration
+        );
+
+        console.log(
+            "SEVERITY SENT TO GEMINI:",
+            severity
+        );
+
+        console.log(
+            "FOLLOW-UP START TIME:",
+            startTime
+        );
+
+        console.log(
+            "SYMPTOM CHANGE:",
+            symptomChange
+        );
+
+        console.log(
+            "FEVER:",
+            fever
+        );
+
+        console.log(
+            "OTHER SYMPTOMS:",
+            otherSymptoms
+        );
+
+        console.log(
+            "MEDICINE TAKEN:",
+            medicineTaken
+        );
+
+        console.log(
+            "NEW GEMINI ANALYSIS:",
+            data.analysis
+        );
+
+
+        /* =================================================
+           GO TO RESULT PAGE
+           ================================================= */
+
+        window.location.href =
+            "result.html";
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "AI ANALYSIS ERROR:",
+            error
+        );
+
+
+        alert(
+            "Unable to generate the AI health analysis.\n\n" +
+            "Please make sure the Flask backend is running and your Gemini API key is configured.\n\n" +
+            "Error: " +
+            error.message
+        );
+
+
+        /* ================================================
+           RESTORE BUTTON
+           ================================================ */
+
+        button.disabled = false;
+
+        button.innerText =
+            "Continue to AI Analysis →";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

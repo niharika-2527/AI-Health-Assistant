@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Health Assessment - AI Health Assistant</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        select {
+            appearance: auto !important;
+            -webkit-appearance: auto !important;
+            pointer-events: auto !important;
+            cursor: pointer !important;
+        }
+
+        /* ==========================================
+           PROGRESS INDICATOR — NUMBER + TEXT
+           INSIDE THE SAME CIRCLE
+           ========================================== */
+
+        .progress {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+        }
+
+        .progress-step {
+            position: relative !important;
+            z-index: 2 !important;
+
+            width: 90px !important;
+            height: 90px !important;
+            min-width: 90px !important;
+
+            border-radius: 50% !important;
+
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+
+            text-align: center !important;
+            gap: 4px !important;
+
+            box-sizing: border-box !important;
+        }
+
+        .progress-step span {
+            position: static !important;
+            transform: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: block !important;
+        }
+
+        .progress-step span:first-child {
+            font-size: 18px !important;
+            font-weight: 800 !important;
+            line-height: 1 !important;
+        }
+
+        .progress-step span:last-child {
+            font-size: 13px !important;
+            font-weight: 700 !important;
+            line-height: 1.1 !important;
+            white-space: nowrap !important;
+        }
+
+        .progress-line {
+            flex: 1 !important;
+            position: relative !important;
+            z-index: 1 !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        🤖 AI Health Assistant
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="history.html">History</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+
+</header>
+
+
+<main class="assessment-page">
+
+    <div class="assessment-header">
+
+        <h1>
+            🩺 Health Assessment
+        </h1>
+
+        <p>
+            Tell us about your symptoms. Our AI will ask smart
+            follow-up questions before providing educational guidance.
+        </p>
+
+    </div>
+
+
+    <div class="assessment-box">
+
+        <div class="progress">
+
+            <div class="progress-step active">
+                <span>1</span>
+                <span>Symptoms</span>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step">
+                <span>2</span>
+                <span>Questions</span>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step">
+                <span>3</span>
+                <span>Analysis</span>
+            </div>
+
+        </div>
+
+
+        <form id="assessmentForm">
+
+            <h2>
+                Tell us what you're experiencing
+            </h2>
+
+
+            <!-- SYMPTOMS -->
+
+            <label for="symptoms">
+                What symptoms are you having?
+            </label>
+
+            <textarea
+                id="symptoms"
+                name="symptoms"
+                rows="5"
+                placeholder="Example: I have stomach pain, mild fever and headache..."
+                required
+            ></textarea>
+
+
+            <!-- BASIC DETAILS -->
+
+            <div class="form-row">
+
+                <div>
+
+                    <label for="assessmentName">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="assessmentName"
+                        name="assessmentName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label for="age">
+                        Age
+                    </label>
+
+                    <input
+                        type="number"
+                        id="age"
+                        name="age"
+                        placeholder="Enter your age"
+                        min="1"
+                        max="120"
+                        required
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label for="gender">
+                        Gender
+                    </label>
+
+                    <select
+                        id="gender"
+                        name="gender"
+                        required
+                    >
+
+                        <option value="">
+                            Select gender
+                        </option>
+
+                        <option value="female">
+                            Female
+                        </option>
+
+                        <option value="male">
+                            Male
+                        </option>
+
+                        <option value="other">
+                            Other
+                        </option>
+
+                        <option value="prefer_not">
+                            Prefer not to say
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- DURATION -->
+
+            <label for="duration">
+                How long have you had these symptoms?
+            </label>
+
+            <select
+                id="duration"
+                name="duration"
+                required
+            >
+
+                <option value="">
+                    Select duration
+                </option>
+
+                <option value="today">
+                    Since today
+                </option>
+
+                <option value="1-2">
+                    1–2 days
+                </option>
+
+                <option value="3-7">
+                    3–7 days
+                </option>
+
+                <option value="1-2weeks">
+                    1–2 weeks
+                </option>
+
+                <option value="more">
+                    More than 2 weeks
+                </option>
+
+            </select>
+
+
+            <!-- SEVERITY -->
+
+            <label>
+                How severe are your symptoms?
+            </label>
+
+            <div class="severity-options">
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="severity"
+                        value="mild"
+                        required
+                    >
+
+                    🟢 Mild
+
+                </label>
+
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="severity"
+                        value="moderate"
+                    >
+
+                    🟡 Moderate
+
+                </label>
+
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="severity"
+                        value="severe"
+                    >
+
+                    🔴 Severe
+
+                </label>
+
+            </div>
+
+
+            <!-- VOICE -->
+
+            <div class="voice-option">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="voiceBtn"
+                >
+                    🎙️ Speak Symptoms
+                </button>
+
+                <span>
+                    or type your symptoms above
+                </span>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <div class="assessment-actions">
+
+                <a
+                    href="dashboard.html"
+                    class="secondary-btn"
+                >
+                    Cancel
+                </a>
+
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    onclick="saveAssessmentData()"
+                >
+                    Continue to AI Questions →
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- NOTE -->
+
+    <div class="assessment-note">
+
+        <strong>
+            🔒 Your information matters
+        </strong>
+
+        <p>
+            Your information is used to provide personalized educational
+            health guidance. This system does not provide a medical diagnosis.
+        </p>
+
+    </div>
+
+</main>
+
+
+<footer>
+
+    <p>
+        © 2026 AI Health Assistant
+    </p>
+
+    <p>
+        For educational purposes only. Consult a qualified healthcare
+        professional for medical advice.
+    </p>
+
+</footer>
+
+
+<script src="js/script.js"></script>
+
+
+<script>
+
+function saveAssessmentData() {
+
+    /* ==========================================
+       GET VALUES FROM ASSESSMENT
+    ========================================== */
+
+    const symptoms =
+        document.getElementById("symptoms").value.trim();
+
+    const name =
+        document.getElementById("assessmentName").value.trim();
+
+    const age =
+        document.getElementById("age").value.trim();
+
+    const gender =
+        document.getElementById("gender").value;
+
+    const durationSelect =
+        document.getElementById("duration");
+
+    const severityRadio =
+        document.querySelector(
+            'input[name="severity"]:checked'
+        );
+
+
+    /* ==========================================
+       GET SELECTED DURATION
+    ========================================== */
+
+    const duration =
+        durationSelect.value;
+
+    const durationDisplay =
+        durationSelect.options[
+            durationSelect.selectedIndex
+        ].text;
+
+
+    /* ==========================================
+       GET SELECTED SEVERITY
+    ========================================== */
+
+    const severity =
+        severityRadio
+            ? severityRadio.value
+            : "";
+
+    let severityDisplay = "";
+
+
+    if (severity === "mild") {
+
+        severityDisplay = "Mild";
+
+    }
+
+    else if (severity === "moderate") {
+
+        severityDisplay = "Moderate";
+
+    }
+
+    else if (severity === "severe") {
+
+        severityDisplay = "Severe";
+
+    }
+
+
+    /* ==========================================
+       VALIDATION
+    ========================================== */
+
+    if (!symptoms) {
+
+        alert("Please enter your symptoms.");
+        return;
+
+    }
+
+
+    if (!name) {
+
+        alert("Please enter your full name.");
+        return;
+
+    }
+
+
+    if (!age) {
+
+        alert("Please enter your age.");
+        return;
+
+    }
+
+
+    if (Number(age) < 1 || Number(age) > 120) {
+
+        alert("Please enter a valid age between 1 and 120.");
+        return;
+
+    }
+
+
+    if (!gender) {
+
+        alert("Please select your gender.");
+        return;
+
+    }
+
+
+    if (!duration) {
+
+        alert("Please select the duration.");
+        return;
+
+    }
+
+
+    if (!severity) {
+
+        alert("Please select the severity.");
+        return;
+
+    }
+
+
+    /* ==========================================
+       SAVE CURRENT ASSESSMENT DATA
+    ========================================== */
+
+    localStorage.setItem(
+        "userSymptoms",
+        symptoms
+    );
+
+
+    /* ==========================================
+       NAME
+    ========================================== */
+
+    localStorage.setItem(
+        "assessmentName",
+        name
+    );
+
+    localStorage.setItem(
+        "userName",
+        name
+    );
+
+    localStorage.setItem(
+        "fullName",
+        name
+    );
+
+
+    /* ==========================================
+       AGE
+    ========================================== */
+
+    localStorage.setItem(
+        "assessmentAge",
+        age
+    );
+
+    localStorage.setItem(
+        "userAge",
+        age
+    );
+
+
+    /* ==========================================
+       GENDER
+    ========================================== */
+
+    localStorage.setItem(
+        "assessmentGender",
+        gender
+    );
+
+    localStorage.setItem(
+        "userGender",
+        gender
+    );
+
+
+    /* ==========================================
+       DURATION
+    ========================================== */
+
+    localStorage.setItem(
+        "assessmentDuration",
+        duration
+    );
+
+    localStorage.setItem(
+        "symptomDuration",
+        duration
+    );
+
+    localStorage.setItem(
+        "duration",
+        duration
+    );
+
+    localStorage.setItem(
+        "durationDisplay",
+        durationDisplay
+    );
+
+
+    /* ==========================================
+       SEVERITY
+    ========================================== */
+
+    localStorage.setItem(
+        "assessmentSeverity",
+        severity
+    );
+
+    localStorage.setItem(
+        "symptomSeverity",
+        severity
+    );
+
+    localStorage.setItem(
+        "severity",
+        severity
+    );
+
+    localStorage.setItem(
+        "severityDisplay",
+        severityDisplay
+    );
+
+
+    /* ==========================================
+       DEBUG
+    ========================================== */
+
+    console.log("ASSESSMENT SAVED");
+
+    console.log("Name:", name);
+
+    console.log("Age:", age);
+
+    console.log("Gender:", gender);
+
+    console.log("Symptoms:", symptoms);
+
+    console.log("Duration:", durationDisplay);
+
+    console.log("Severity:", severityDisplay);
+
+
+    /* ==========================================
+       VERIFY SAVED VALUES
+    ========================================== */
+
+    console.log(
+        "Saved Name:",
+        localStorage.getItem("assessmentName")
+    );
+
+    console.log(
+        "Saved Age:",
+        localStorage.getItem("assessmentAge")
+    );
+
+    console.log(
+        "Saved Gender:",
+        localStorage.getItem("assessmentGender")
+    );
+
+
+    /* ==========================================
+       GO TO QUESTIONS
+    ========================================== */
+
+    window.location.href =
+        "questions.html";
+
+}
+
+</script>
+
+
+</body>
+</html>

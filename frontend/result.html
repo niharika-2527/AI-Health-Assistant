@@ -1,0 +1,2568 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Assessment Result</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        /* =========================================================
+           AI HEALTH ASSISTANT — RESULT PAGE
+           DARK MODERN HEALTH-TECH UI
+           ========================================================= */
+
+        :root {
+            --bg: #070b16;
+            --bg2: #0b1222;
+            --card: #111a2d;
+            --card2: #0d1628;
+
+            --text: #f4f7ff;
+            --muted: #9aa8bf;
+            --muted2: #71809a;
+
+            --primary: #00e5c3;
+            --blue: #4f8cff;
+            --violet: #9b6cff;
+
+            --success: #25e39a;
+            --warning: #ffc857;
+            --danger: #ff5571;
+
+            --line: rgba(255,255,255,.09);
+        }
+
+
+        /* =========================================================
+           GLOBAL
+           ========================================================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background: var(--bg);
+        }
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            font-family:
+                Inter,
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            color: var(--text) !important;
+
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(0,229,195,.12),
+                    transparent 28%
+                ),
+
+                radial-gradient(
+                    circle at 90% 5%,
+                    rgba(155,108,255,.14),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 50% 100%,
+                    rgba(79,140,255,.10),
+                    transparent 35%
+                ),
+
+                var(--bg);
+
+            line-height: 1.55;
+
+            overflow-x: hidden;
+        }
+
+
+        body::before {
+
+            content: "";
+
+            position: fixed;
+
+            inset: 0;
+
+            pointer-events: none;
+
+            z-index: 0;
+
+            opacity: .35;
+
+            background-image:
+                radial-gradient(
+                    circle at 20% 30%,
+                    rgba(0,229,195,.08) 1px,
+                    transparent 1px
+                );
+
+            background-size: 40px 40px;
+        }
+
+
+        a {
+            color: inherit;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+
+        /* =========================================================
+           HEADER
+           ========================================================= */
+
+        header {
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+            width: 100%;
+
+            min-height: 76px;
+
+            padding:
+                14px
+                clamp(20px, 5vw, 72px);
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 25px;
+
+            background:
+                rgba(5,10,22,.92) !important;
+
+            border-bottom:
+                1px solid rgba(255,255,255,.07) !important;
+
+            box-shadow:
+                0 10px 35px rgba(0,0,0,.25);
+
+            backdrop-filter: blur(20px);
+        }
+
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            color: #ffffff !important;
+
+            font-size: 22px;
+
+            font-weight: 800;
+
+            font-family: Inter, sans-serif;
+        }
+
+
+        nav {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+
+        nav a {
+
+            text-decoration: none;
+
+            color: #aab6cc !important;
+
+            font-weight: 700;
+
+            padding: 11px 17px;
+
+            border-radius: 12px;
+
+            transition:
+                .25s ease;
+        }
+
+
+        nav a:hover {
+
+            color: #ffffff !important;
+
+            background:
+                rgba(255,255,255,.06);
+
+        }
+
+
+        nav a:last-child {
+
+            color: #061018 !important;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #00e5c3,
+                    #4f8cff
+                );
+
+            box-shadow:
+                0 10px 30px rgba(0,229,195,.15);
+        }
+
+
+        /* =========================================================
+           MAIN PAGE
+           ========================================================= */
+
+        .result-page {
+
+            position: relative;
+
+            z-index: 1;
+
+            width: min(
+                calc(100% - 40px),
+                1180px
+            );
+
+            margin:
+                35px auto 60px;
+        }
+
+
+        /* =========================================================
+           RESULT HEADER
+           ========================================================= */
+
+        .result-header {
+
+            position: relative;
+
+            overflow: hidden;
+
+            padding: 32px;
+
+            margin-bottom: 22px;
+
+            border-radius: 24px;
+
+            background:
+                radial-gradient(
+                    circle at 90% 20%,
+                    rgba(155,108,255,.20),
+                    transparent 35%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #111b33,
+                    #0b1829
+                ) !important;
+
+            border:
+                1px solid rgba(255,255,255,.08) !important;
+
+            box-shadow:
+                0 20px 55px rgba(0,0,0,.30);
+        }
+
+
+        .result-header::after {
+
+            content: "⚕";
+
+            position: absolute;
+
+            right: 35px;
+
+            bottom: -55px;
+
+            font-size: 180px;
+
+            color:
+                rgba(0,229,195,.035);
+
+            pointer-events: none;
+        }
+
+
+        .result-header h1 {
+
+            position: relative;
+
+            z-index: 1;
+
+            margin: 0 0 8px;
+
+            color: #ffffff !important;
+
+            font-family:
+                Manrope,
+                Inter,
+                sans-serif;
+
+            font-size: 34px;
+
+            font-weight: 800;
+        }
+
+
+        .result-header p {
+
+            position: relative;
+
+            z-index: 1;
+
+            margin: 0;
+
+            color: #9aa8bf !important;
+
+            font-size: 15px;
+        }
+
+
+        /* =========================================================
+           RISK CARD
+           ========================================================= */
+
+        .result-risk-card {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 25px;
+
+            padding: 28px;
+
+            margin-bottom: 25px;
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(0,229,195,.12),
+                    rgba(79,140,255,.10),
+                    rgba(155,108,255,.12)
+                ) !important;
+
+            border:
+                1px solid rgba(0,229,195,.15) !important;
+
+            box-shadow:
+                0 18px 50px rgba(0,0,0,.25);
+        }
+
+
+        .result-risk-card h2 {
+
+            margin: 0 0 6px;
+
+            color: #ffffff !important;
+
+            font-size: 25px;
+        }
+
+
+        .result-risk-card p {
+
+            margin: 0;
+
+            color: #9aa8bf !important;
+        }
+
+
+        .risk-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            min-width: 125px;
+
+            padding: 12px 20px;
+
+            border-radius: 999px;
+
+            font-weight: 800;
+
+            white-space: nowrap;
+
+            background:
+                rgba(37,227,154,.12) !important;
+
+            color:
+                #25e39a !important;
+
+            border:
+                1px solid rgba(37,227,154,.25);
+        }
+
+
+        /* =========================================================
+           SECTIONS
+           ========================================================= */
+
+        .result-section {
+
+            margin-bottom: 25px;
+        }
+
+
+        .result-section > h2,
+        .condition-card h2,
+        .explanation-card h2,
+        .recommendation-card h2,
+        .recommended-action h2,
+        .emergency-card h2,
+        .location-section h2 {
+
+            color: #ffffff !important;
+
+            font-family:
+                Manrope,
+                Inter,
+                sans-serif;
+
+            font-weight: 800;
+        }
+
+
+        .result-section > h2 {
+
+            margin:
+                0 0 15px;
+
+            font-size: 23px;
+        }
+
+
+        /* =========================================================
+           SUMMARY GRID
+           ========================================================= */
+
+        .result-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 16px;
+        }
+
+
+        .result-card {
+
+            min-height: 160px;
+
+            padding: 22px;
+
+            border-radius: 19px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(19,28,49,.96),
+                    rgba(10,16,30,.96)
+                ) !important;
+
+            border:
+                1px solid rgba(255,255,255,.08) !important;
+
+            box-shadow:
+                0 15px 40px rgba(0,0,0,.22);
+
+            transition:
+                transform .25s ease,
+                border-color .25s ease;
+        }
+
+
+        .result-card:hover {
+
+            transform:
+                translateY(-4px);
+
+            border-color:
+                rgba(0,229,195,.25) !important;
+        }
+
+
+        .result-card span {
+
+            display: block;
+
+            font-size: 28px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .result-card h3 {
+
+            margin:
+                0 0 7px;
+
+            color:
+                #8795ac !important;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: .4px;
+        }
+
+
+        .result-card p {
+
+            margin: 0;
+
+            color:
+                #ffffff !important;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            line-height: 1.5;
+
+            word-break: break-word;
+        }
+
+
+        /* =========================================================
+           GENERAL DARK CARDS
+           ========================================================= */
+
+        .condition-card,
+        .explanation-card,
+        .recommendation-card,
+        .recommended-action,
+        .emergency-card,
+        .location-section {
+
+            padding: 27px;
+
+            margin-bottom: 22px;
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(19,28,49,.97),
+                    rgba(10,16,30,.97)
+                ) !important;
+
+            border:
+                1px solid rgba(255,255,255,.08) !important;
+
+            box-shadow:
+                0 15px 45px rgba(0,0,0,.25);
+        }
+
+
+        /* =========================================================
+           CONDITION
+           ========================================================= */
+
+        .condition-title {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 15px;
+        }
+
+
+        .condition-title > span {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            width: 52px;
+
+            height: 52px;
+
+            flex-shrink: 0;
+
+            border-radius: 15px;
+
+            font-size: 27px;
+
+            background:
+                rgba(79,140,255,.12);
+
+            border:
+                1px solid rgba(79,140,255,.18);
+        }
+
+
+        .condition-title h2 {
+
+            margin:
+                0 0 5px;
+
+            font-size: 22px;
+        }
+
+
+        .condition-title h3 {
+
+            margin: 0;
+
+            color:
+                #00e5c3 !important;
+
+            font-size: 18px;
+        }
+
+
+        #aiAnalysisText {
+
+            margin-top: 20px;
+
+            color:
+                #aab6cc !important;
+
+            line-height: 1.8;
+
+            white-space: pre-line;
+        }
+
+
+        /* =========================================================
+           EXPLANATION
+           ========================================================= */
+
+        .explanation-card > p {
+
+            color:
+                #9aa8bf !important;
+        }
+
+
+        .explanation-card ul {
+
+            padding-left: 25px;
+
+            margin-top: 15px;
+
+            color:
+                #d6deed !important;
+
+            line-height: 1.8;
+        }
+
+
+        .explanation-card li {
+
+            margin-bottom: 6px;
+        }
+
+
+        #aiExplanation {
+
+            color:
+                #9aa8bf !important;
+
+            line-height: 1.7;
+        }
+
+
+        /* =========================================================
+           RECOMMENDATIONS
+           ========================================================= */
+
+        .recommendation-list {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 15px;
+        }
+
+
+        .recommendation-list > div {
+
+            padding: 20px;
+
+            border-radius: 17px;
+
+            background:
+                rgba(255,255,255,.035) !important;
+
+            border:
+                1px solid rgba(255,255,255,.08) !important;
+
+            transition:
+                .25s ease;
+        }
+
+
+        .recommendation-list > div:hover {
+
+            background:
+                rgba(0,229,195,.055) !important;
+
+            border-color:
+                rgba(0,229,195,.20) !important;
+
+            transform:
+                translateY(-2px);
+        }
+
+
+        .recommendation-list strong {
+
+            color:
+                #ffffff !important;
+
+            margin-left: 7px;
+        }
+
+
+        .recommendation-list p {
+
+            margin:
+                8px 0 0 30px;
+
+            color:
+                #9aa8bf !important;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================================================
+           RECOMMENDED ACTION
+           ========================================================= */
+
+        .recommended-action {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(0,229,195,.10),
+                    rgba(79,140,255,.08)
+                ) !important;
+
+            border-left:
+                4px solid #00e5c3 !important;
+        }
+
+
+        .recommended-action p {
+
+            margin: 0;
+
+            color:
+                #aab6cc !important;
+
+            line-height: 1.8;
+        }
+
+
+        /* =========================================================
+           EMERGENCY
+           ========================================================= */
+
+        .emergency-card {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255,85,113,.10),
+                    rgba(255,85,113,.04)
+                ) !important;
+
+            border:
+                1px solid rgba(255,85,113,.22) !important;
+
+            border-left:
+                4px solid #ff5571 !important;
+        }
+
+
+        .emergency-card h2 {
+
+            color:
+                #ff637b !important;
+        }
+
+
+        .emergency-card p {
+
+            margin: 0;
+
+            color:
+                #c2cada !important;
+
+            line-height: 1.8;
+        }
+
+
+        /* =========================================================
+           LOCATION
+           ========================================================= */
+
+        .location-description {
+
+            color:
+                #9aa8bf !important;
+
+            margin-bottom: 20px;
+        }
+
+
+        .location-btn {
+
+            border: none;
+
+            padding: 13px 20px;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f8cff,
+                    #6d5cff
+                );
+
+            color: #ffffff;
+
+            font-weight: 700;
+
+            font-size: 14px;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 10px 30px rgba(79,140,255,.18);
+
+            transition:
+                .25s ease;
+        }
+
+
+        .location-btn:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 14px 35px rgba(79,140,255,.25);
+        }
+
+
+        .location-status {
+
+            display: none;
+
+            margin-top: 15px;
+
+            padding: 13px;
+
+            border-radius: 12px;
+
+            background:
+                rgba(79,140,255,.10) !important;
+
+            color:
+                #82b3ff !important;
+
+            border:
+                1px solid rgba(79,140,255,.16);
+        }
+
+
+        .location-group {
+
+            margin-top: 20px;
+        }
+
+
+        .location-card {
+
+            padding: 20px;
+
+            margin-bottom: 15px;
+
+            border-radius: 15px;
+
+            background:
+                rgba(255,255,255,.035) !important;
+
+            border:
+                1px solid rgba(255,255,255,.08) !important;
+
+            color:
+                #ffffff !important;
+        }
+
+
+        .location-card strong {
+
+            color:
+                #ffffff !important;
+        }
+
+
+        .location-card a {
+
+            display: inline-block;
+
+            margin-top: 10px;
+
+            color:
+                #00e5c3 !important;
+
+            text-decoration: none;
+
+            font-weight: 700;
+        }
+
+
+        .location-card a:hover {
+
+            text-decoration: underline;
+        }
+
+
+        .place-buttons {
+
+            display: flex;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+
+            margin-top: 15px;
+        }
+
+
+        .direction-btn {
+
+            display: inline-block;
+
+            text-decoration: none;
+
+            padding: 10px 15px;
+
+            border-radius: 9px;
+
+            font-size: 14px;
+
+            color: white !important;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f8cff,
+                    #6d5cff
+                );
+        }
+
+
+        /* =========================================================
+           ACTION BUTTONS
+           ========================================================= */
+
+        .result-actions {
+
+            display: flex;
+
+            gap: 12px;
+
+            flex-wrap: wrap;
+
+            margin:
+                30px 0;
+        }
+
+
+        .result-actions a {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-decoration: none;
+
+            padding: 13px 20px;
+
+            border-radius: 11px;
+
+            font-weight: 700;
+
+            transition:
+                .25s ease;
+        }
+
+
+        .primary-btn {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #00e5c3,
+                    #4f8cff
+                ) !important;
+
+            color:
+                #061018 !important;
+
+            box-shadow:
+                0 12px 35px rgba(0,229,195,.18);
+        }
+
+
+        .secondary-btn {
+
+            background:
+                rgba(255,255,255,.045) !important;
+
+            color:
+                #d9e2f1 !important;
+
+            border:
+                1px solid rgba(255,255,255,.10) !important;
+        }
+
+
+        .result-actions a:hover {
+
+            transform:
+                translateY(-2px);
+        }
+
+
+        /* =========================================================
+           DISCLAIMER
+           ========================================================= */
+
+        .medical-disclaimer {
+
+            padding: 20px;
+
+            margin-bottom: 30px;
+
+            border-radius: 15px;
+
+            background:
+                rgba(255,200,87,.08) !important;
+
+            border:
+                1px solid rgba(255,200,87,.18) !important;
+
+            color:
+                #d8c68f !important;
+        }
+
+
+        .medical-disclaimer strong {
+
+            color:
+                #ffc857 !important;
+        }
+
+
+        .medical-disclaimer p {
+
+            margin-bottom: 0;
+
+            line-height: 1.7;
+        }
+
+
+        /* =========================================================
+           EMERGENCY POPUP
+           ========================================================= */
+
+        .emergency-popup {
+
+            position: fixed;
+
+            inset: 0;
+
+            display: none;
+
+            justify-content: center;
+
+            align-items: center;
+
+            z-index: 9999;
+
+            padding: 20px;
+
+            background:
+                rgba(2,6,15,.84);
+
+            backdrop-filter:
+                blur(15px);
+        }
+
+
+        .emergency-popup-box {
+
+            width: 100%;
+
+            max-width: 460px;
+
+            padding: 32px;
+
+            border-radius: 22px;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #1a1723,
+                    #11121c
+                ) !important;
+
+            border:
+                1px solid rgba(255,85,113,.35) !important;
+
+            box-shadow:
+                0 35px 100px rgba(0,0,0,.60);
+        }
+
+
+        .emergency-icon {
+
+            font-size: 52px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .emergency-popup-box h2 {
+
+            margin-top: 0;
+
+            color:
+                #ff637b !important;
+        }
+
+
+        .emergency-popup-box p {
+
+            color:
+                #aab6cc !important;
+
+            line-height: 1.7;
+        }
+
+
+        .emergency-popup-box strong {
+
+            color:
+                #ff6b80 !important;
+        }
+
+
+        .emergency-popup-box button {
+
+            margin-top: 20px;
+
+            border: none;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff5571,
+                    #d93050
+                );
+
+            color: white;
+
+            padding: 12px 32px;
+
+            border-radius: 10px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+
+        /* =========================================================
+           FOOTER
+           ========================================================= */
+
+        footer {
+
+            position: relative;
+
+            z-index: 1;
+
+            background:
+                #050a15 !important;
+
+            color:
+                #71809a !important;
+
+            text-align: center;
+
+            padding: 28px;
+
+            margin-top: 40px;
+
+            border-top:
+                1px solid rgba(255,255,255,.07);
+        }
+
+
+        footer p {
+
+            margin: 5px 0;
+
+            color:
+                #71809a !important;
+        }
+
+
+        /* =========================================================
+           SCROLLBAR
+           ========================================================= */
+
+        ::-webkit-scrollbar {
+
+            width: 9px;
+        }
+
+
+        ::-webkit-scrollbar-track {
+
+            background:
+                #070b16;
+        }
+
+
+        ::-webkit-scrollbar-thumb {
+
+            background:
+                linear-gradient(
+                    #00e5c3,
+                    #6f5cff
+                );
+
+            border-radius: 999px;
+        }
+
+
+        /* =========================================================
+           RESPONSIVE
+           ========================================================= */
+
+        @media (max-width: 950px) {
+
+            .result-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 760px) {
+
+            header {
+
+                position: relative;
+
+                flex-direction: column;
+
+                padding:
+                    15px 18px;
+            }
+
+
+            nav {
+
+                width: 100%;
+
+                justify-content: center;
+
+                flex-wrap: wrap;
+            }
+
+
+            .result-page {
+
+                width:
+                    calc(100% - 28px);
+
+                margin-top: 25px;
+            }
+
+
+            .result-risk-card {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+
+            .recommendation-list {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .result-actions {
+
+                flex-direction: column;
+            }
+
+
+            .result-actions a {
+
+                width: 100%;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .result-grid {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .result-header {
+
+                padding: 25px;
+            }
+
+
+            .result-header h1 {
+
+                font-size: 27px;
+            }
+
+
+            .result-risk-card,
+            .condition-card,
+            .explanation-card,
+            .recommendation-card,
+            .recommended-action,
+            .emergency-card,
+            .location-section {
+
+                padding: 22px;
+            }
+
+
+            nav a {
+
+                padding:
+                    8px 11px;
+
+                font-size: 12px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        🤖 AI Health Assistant
+    </div>
+
+    <nav>
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="dashboard.html">
+            Dashboard
+        </a>
+
+        <a href="history.html">
+            History
+        </a>
+
+        <a href="profile.html">
+            Profile
+        </a>
+
+    </nav>
+
+</header>
+
+
+<main class="result-page">
+
+
+    <!-- =====================================================
+         RESULT HEADER
+         ===================================================== -->
+
+    <div class="result-header">
+
+        <h1>
+            🤖 AI Health Assessment
+        </h1>
+
+        <p>
+            Here is your personalized educational health assessment.
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         RISK
+         ===================================================== -->
+
+    <section class="result-risk-card">
+
+        <div>
+
+            <h2>
+                Current Risk Level
+            </h2>
+
+            <p>
+                Based on the symptoms and answers provided
+            </p>
+
+        </div>
+
+        <div
+            class="risk-badge"
+            id="resultRisk"
+        >
+            🟢 LOW
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         SUMMARY
+         ===================================================== -->
+
+    <section class="result-section">
+
+        <h2>
+            📋 Assessment Summary
+        </h2>
+
+        <div class="result-grid">
+
+
+            <div class="result-card">
+
+                <span>🩺</span>
+
+                <h3>
+                    Symptoms
+                </h3>
+
+                <p id="resultSymptoms">
+                    -
+                </p>
+
+            </div>
+
+
+            <div class="result-card">
+
+                <span>⏱️</span>
+
+                <h3>
+                    Duration
+                </h3>
+
+                <p id="resultDuration">
+                    -
+                </p>
+
+            </div>
+
+
+            <div class="result-card">
+
+                <span>📊</span>
+
+                <h3>
+                    Severity
+                </h3>
+
+                <p id="resultSeverity">
+                    -
+                </p>
+
+            </div>
+
+
+            <div class="result-card">
+
+                <span>🤖</span>
+
+                <h3>
+                    AI Confidence
+                </h3>
+
+                <p id="resultConfidence">
+                    80%
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CONDITION
+         ===================================================== -->
+
+    <section class="condition-card">
+
+        <div class="condition-title">
+
+            <span>
+                🔍
+            </span>
+
+            <div>
+
+                <h2>
+                    Possible Health Condition
+                </h2>
+
+                <h3 id="resultCondition">
+                    Based on your symptoms
+                </h3>
+
+            </div>
+
+        </div>
+
+        <p id="aiAnalysisText">
+            The assessment is based on the information you entered.
+        </p>
+
+    </section>
+
+
+    <!-- =====================================================
+         EXPLANATION
+         ===================================================== -->
+
+    <section class="explanation-card">
+
+        <h2>
+            🧠 Why did AI suggest this?
+        </h2>
+
+        <p>
+            The AI considered the information provided in your assessment.
+        </p>
+
+        <ul id="resultReasons"></ul>
+
+        <p id="aiExplanation">
+            The result is generated from your entered symptoms,
+            duration and severity information.
+        </p>
+
+    </section>
+
+
+    <!-- =====================================================
+         RECOMMENDATIONS
+         ===================================================== -->
+
+    <section class="recommendation-card">
+
+        <h2>
+            🍎 Personalized Guidance
+        </h2>
+
+        <div class="recommendation-list">
+
+
+            <div>
+
+                💧
+
+                <strong>
+                    Stay Hydrated
+                </strong>
+
+                <p>
+                    Drink enough water and healthy fluids.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                🥗
+
+                <strong>
+                    Healthy Food
+                </strong>
+
+                <p>
+                    Prefer light and nutritious meals.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                😴
+
+                <strong>
+                    Take Rest
+                </strong>
+
+                <p>
+                    Get adequate sleep and avoid excessive physical activity.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                🌡️
+
+                <strong>
+                    Monitor Symptoms
+                </strong>
+
+                <p>
+                    Keep track of changes in symptoms.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         RECOMMENDED ACTION
+         ===================================================== -->
+
+    <section class="recommended-action">
+
+        <h2>
+            Recommended Action
+        </h2>
+
+        <p id="recommendedActionText">
+            Continue monitoring your symptoms and consult a qualified
+            healthcare professional if symptoms persist, worsen, or new
+            concerning symptoms appear.
+        </p>
+
+    </section>
+
+
+    <!-- =====================================================
+         EMERGENCY
+         ===================================================== -->
+
+    <section class="emergency-card">
+
+        <h2>
+            🚨 Emergency Warning
+        </h2>
+
+        <p>
+            If you experience severe difficulty breathing, loss of
+            consciousness, severe chest pain, or another medical emergency,
+            seek immediate professional medical attention.
+        </p>
+
+    </section>
+
+
+    <!-- =====================================================
+         NEARBY HEALTHCARE
+         ===================================================== -->
+
+    <section class="location-section">
+
+        <h2>
+            📍 Nearby Healthcare
+        </h2>
+
+        <p class="location-description">
+            Find hospitals and pharmacies near your current location.
+        </p>
+
+        <button
+            type="button"
+            class="location-btn"
+            id="findNearbyBtn"
+            onclick="findNearbyHealthcare()"
+        >
+            📍 Find Nearby Hospitals & Pharmacies
+        </button>
+
+        <div
+            id="locationStatus"
+            class="location-status"
+        ></div>
+
+        <div
+            id="hospitalResults"
+            class="location-group"
+        ></div>
+
+        <div
+            id="pharmacyResults"
+            class="location-group"
+        ></div>
+
+    </section>
+
+
+    <!-- =====================================================
+         BUTTONS
+         ===================================================== -->
+
+    <div class="result-actions">
+
+        <a
+            href="assessment.html"
+            class="secondary-btn"
+        >
+            🔄 New Assessment
+        </a>
+
+        <a
+            href="report.html"
+            class="primary-btn"
+        >
+            📄 Generate Health Report
+        </a>
+
+        <a
+            href="dashboard.html"
+            class="secondary-btn"
+        >
+            📊 Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- =====================================================
+         DISCLAIMER
+         ===================================================== -->
+
+    <div class="medical-disclaimer">
+
+        <strong>
+            ⚠️ Medical Disclaimer
+        </strong>
+
+        <p>
+            AI Health Assistant is an educational health guidance and
+            decision-support system. It does not provide a medical diagnosis
+            or replace advice, diagnosis, or treatment from a qualified
+            healthcare professional.
+        </p>
+
+    </div>
+
+</main>
+
+
+<!-- =========================================================
+     EMERGENCY POPUP
+     ========================================================= -->
+
+<div
+    id="emergencyPopup"
+    class="emergency-popup"
+>
+
+    <div class="emergency-popup-box">
+
+        <div class="emergency-icon">
+            🚨
+        </div>
+
+        <h2>
+            HIGH RISK WARNING
+        </h2>
+
+        <p id="popupMessage">
+            Your assessment indicates a potentially serious symptom pattern.
+        </p>
+
+        <strong>
+            Please seek medical care immediately.
+        </strong>
+
+        <br>
+
+        <button onclick="closeEmergencyPopup()">
+            OK
+        </button>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    <p>
+        © 2026 AI Health Assistant
+    </p>
+
+    <p>
+        For educational purposes only. Consult a qualified healthcare
+        professional for medical advice.
+    </p>
+
+</footer>
+
+
+<script src="js/script.js"></script>
+
+
+<script>
+
+    /* =========================================================
+       LOCAL STORAGE HELPER
+       ========================================================= */
+
+    function getValue(key) {
+
+        const value =
+            localStorage.getItem(key);
+
+        if (
+            value !== null &&
+            String(value).trim() !== ""
+        ) {
+
+            return String(value).trim();
+
+        }
+
+        return "";
+
+    }
+
+
+    /* =========================================================
+       LOAD DYNAMIC RESULT
+       ========================================================= */
+
+    function loadDynamicResult() {
+
+        const aiAnalysis =
+            getValue("aiAnalysis");
+
+
+        /* =====================================================
+           IF AI RESULT DOES NOT EXIST
+           ===================================================== */
+
+        if (!aiAnalysis) {
+
+            document.getElementById(
+                "resultCondition"
+            ).innerText =
+                "AI analysis is not available";
+
+
+            document.getElementById(
+                "aiAnalysisText"
+            ).innerText =
+                "The AI analysis could not be loaded. Please complete the assessment again and make sure the AI backend is running.";
+
+
+            document.getElementById(
+                "resultRisk"
+            ).innerText =
+                "⚪ NOT AVAILABLE";
+
+
+            document.getElementById(
+                "resultConfidence"
+            ).innerText =
+                "Not available";
+
+
+            return;
+
+        }
+
+
+        /* =====================================================
+           SHOW COMPLETE AI ANALYSIS
+           ===================================================== */
+
+        document.getElementById(
+            "aiAnalysisText"
+        ).innerText =
+            aiAnalysis;
+
+
+        /* =====================================================
+           USER INPUTS
+           ===================================================== */
+
+        const symptoms =
+            getValue("userSymptoms");
+
+
+        const duration =
+            getValue("durationDisplay") ||
+            getValue("symptomDuration") ||
+            getValue("userDuration") ||
+            getValue("startTime");
+
+
+        const severity =
+            getValue("severityDisplay") ||
+            getValue("symptomSeverity") ||
+            getValue("userSeverity");
+
+
+        const symptomChange =
+            getValue("symptomChange");
+
+
+        const fever =
+            getValue("fever");
+
+
+        const otherSymptoms =
+            getValue("otherSymptoms");
+
+
+        const medicineTaken =
+            getValue("medicineTaken");
+
+
+        /* =====================================================
+           CONDITION
+           ===================================================== */
+
+        let condition =
+            "Based on your entered symptoms";
+
+
+        const conditionMatch =
+            aiAnalysis.match(
+                /POSSIBLE HEALTH PATTERN:\s*\**([\s\S]*?)(?=\n\s*\**WHY IT MAY MATCH:|\n\s*\**RISK LEVEL:|$)/i
+            );
+
+
+        if (
+            conditionMatch &&
+            conditionMatch[1]
+        ) {
+
+            condition =
+                conditionMatch[1]
+                    .replace(/\*\*/g, "")
+                    .trim();
+
+        }
+
+
+        document.getElementById(
+            "resultCondition"
+        ).innerText =
+            condition;
+
+
+        /* =====================================================
+           RISK LEVEL
+           ===================================================== */
+
+        let risk =
+            "LOW";
+
+
+        const riskMatch =
+            aiAnalysis.match(
+                /RISK LEVEL:\s*\**\s*(LOW|MODERATE|HIGH)/i
+            );
+
+
+        if (riskMatch) {
+
+            risk =
+                riskMatch[1].toUpperCase();
+
+        }
+
+
+        /* =====================================================
+           DISPLAY RISK
+           ===================================================== */
+
+        const riskElement =
+            document.getElementById(
+                "resultRisk"
+            );
+
+
+        if (risk === "HIGH") {
+
+            riskElement.innerText =
+                "🔴 HIGH";
+
+            riskElement.style.background =
+                "rgba(255,85,113,.12)";
+
+            riskElement.style.color =
+                "#ff637b";
+
+            riskElement.style.borderColor =
+                "rgba(255,85,113,.30)";
+
+        }
+
+        else if (risk === "MODERATE") {
+
+            riskElement.innerText =
+                "🟡 MODERATE";
+
+            riskElement.style.background =
+                "rgba(255,200,87,.12)";
+
+            riskElement.style.color =
+                "#ffc857";
+
+            riskElement.style.borderColor =
+                "rgba(255,200,87,.30)";
+
+        }
+
+        else {
+
+            riskElement.innerText =
+                "🟢 LOW";
+
+            riskElement.style.background =
+                "rgba(37,227,154,.12)";
+
+            riskElement.style.color =
+                "#25e39a";
+
+            riskElement.style.borderColor =
+                "rgba(37,227,154,.25)";
+
+        }
+
+
+        /* =====================================================
+           AI CONFIDENCE
+           ===================================================== */
+
+        const confidenceMatch =
+            aiAnalysis.match(
+                /CONFIDENCE\s*[:\-]?\s*(\d+)\s*%?/i
+            );
+
+
+        if (confidenceMatch) {
+
+            document.getElementById(
+                "resultConfidence"
+            ).innerText =
+                confidenceMatch[1] + "%";
+
+        }
+
+        else {
+
+            document.getElementById(
+                "resultConfidence"
+            ).innerText =
+                "AI generated";
+
+        }
+
+
+        /* =====================================================
+           ASSESSMENT SUMMARY
+           ===================================================== */
+
+        document.getElementById(
+            "resultSymptoms"
+        ).innerText =
+            symptoms ||
+            "No symptoms entered";
+
+
+        document.getElementById(
+            "resultDuration"
+        ).innerText =
+            duration ||
+            "-";
+
+
+        document.getElementById(
+            "resultSeverity"
+        ).innerText =
+            severity ||
+            "-";
+
+
+        /* =====================================================
+           REASONS
+           ===================================================== */
+
+        const reasons =
+            document.getElementById(
+                "resultReasons"
+            );
+
+
+        reasons.innerHTML = "";
+
+
+        function addReason(text) {
+
+            const li =
+                document.createElement("li");
+
+            li.innerText =
+                text;
+
+            reasons.appendChild(li);
+
+        }
+
+
+        if (symptoms) {
+
+            addReason(
+                "Symptoms entered: " +
+                symptoms
+            );
+
+        }
+
+
+        if (duration) {
+
+            addReason(
+                "Duration: " +
+                duration
+            );
+
+        }
+
+
+        if (severity) {
+
+            addReason(
+                "Severity: " +
+                severity
+            );
+
+        }
+
+
+        if (symptomChange) {
+
+            addReason(
+                "Symptoms are: " +
+                symptomChange
+            );
+
+        }
+
+
+        if (fever) {
+
+            addReason(
+                "Fever: " +
+                fever
+            );
+
+        }
+
+
+        if (otherSymptoms) {
+
+            addReason(
+                "Other symptoms: " +
+                otherSymptoms
+            );
+
+        }
+
+
+        if (medicineTaken) {
+
+            addReason(
+                "Medicine taken: " +
+                medicineTaken
+            );
+
+        }
+
+
+        /* =====================================================
+           EXPLANATION
+           ===================================================== */
+
+        document.getElementById(
+            "aiExplanation"
+        ).innerText =
+            "The AI analysis is based on the symptoms and follow-up answers entered during this assessment. The result is intended for educational guidance only and is not a medical diagnosis.";
+
+
+        /* =====================================================
+           EMERGENCY LOGIC
+           
+           HIGH RISK = SHOW POPUP
+           
+           OR
+           
+           Explicit EMERGENCY WARNING: YES / TRUE
+           ===================================================== */
+
+        const emergencyMatch =
+            aiAnalysis.match(
+                /EMERGENCY WARNING:\s*\**\s*([^\n]+)/i
+            );
+
+
+        let explicitEmergency =
+            false;
+
+
+        if (
+            emergencyMatch &&
+            emergencyMatch[1]
+        ) {
+
+            const emergencyText =
+                emergencyMatch[1]
+                    .replace(/\*/g, "")
+                    .trim()
+                    .toLowerCase();
+
+
+            explicitEmergency =
+                emergencyText === "yes" ||
+                emergencyText === "true";
+
+        }
+
+
+        /*
+         * IMPORTANT:
+         *
+         * If risk is HIGH,
+         * popup appears automatically.
+         *
+         * Explicit YES/TRUE also triggers it.
+         */
+
+        const emergency =
+            risk === "HIGH" ||
+            explicitEmergency;
+
+
+        const popup =
+            document.getElementById(
+                "emergencyPopup"
+            );
+
+
+        if (popup) {
+
+            if (emergency) {
+
+                popup.style.display =
+                    "flex";
+
+            }
+
+            else {
+
+                popup.style.display =
+                    "none";
+
+            }
+
+        }
+
+    }
+
+
+    /* =========================================================
+       CLOSE EMERGENCY POPUP
+       ========================================================= */
+
+    function closeEmergencyPopup() {
+
+        const popup =
+            document.getElementById(
+                "emergencyPopup"
+            );
+
+
+        if (popup) {
+
+            popup.style.display =
+                "none";
+
+        }
+
+    }
+
+
+    /* =========================================================
+       NEARBY HEALTHCARE
+       ========================================================= */
+
+    function findNearbyHealthcare() {
+
+        const status =
+            document.getElementById(
+                "locationStatus"
+            );
+
+
+        const hospitalResults =
+            document.getElementById(
+                "hospitalResults"
+            );
+
+
+        const pharmacyResults =
+            document.getElementById(
+                "pharmacyResults"
+            );
+
+
+        if (!navigator.geolocation) {
+
+            status.style.display =
+                "block";
+
+            status.innerText =
+                "Location is not supported by this browser.";
+
+            return;
+
+        }
+
+
+        status.style.display =
+            "block";
+
+
+        status.innerText =
+            "📍 Getting your location...";
+
+
+        navigator.geolocation.getCurrentPosition(
+
+            function(position) {
+
+                const latitude =
+                    position.coords.latitude;
+
+
+                const longitude =
+                    position.coords.longitude;
+
+
+                status.innerText =
+                    "📍 Location found. Searching nearby healthcare...";
+
+
+                const hospitalURL =
+                    `https://www.google.com/maps/search/hospitals/@${latitude},${longitude},14z`;
+
+
+                const pharmacyURL =
+                    `https://www.google.com/maps/search/pharmacies/@${latitude},${longitude},14z`;
+
+
+                hospitalResults.innerHTML = `
+
+                    <div class="location-card">
+
+                        🏥
+                        <strong>
+                            Nearby Hospitals
+                        </strong>
+
+                        <br>
+
+                        <a
+                            href="${hospitalURL}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View nearby hospitals on Google Maps →
+                        </a>
+
+                    </div>
+
+                `;
+
+
+                pharmacyResults.innerHTML = `
+
+                    <div class="location-card">
+
+                        💊
+                        <strong>
+                            Nearby Pharmacies
+                        </strong>
+
+                        <br>
+
+                        <a
+                            href="${pharmacyURL}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View nearby pharmacies on Google Maps →
+                        </a>
+
+                    </div>
+
+                `;
+
+
+                status.innerText =
+                    "✅ Nearby healthcare locations found.";
+
+            },
+
+
+            function(error) {
+
+                status.style.display =
+                    "block";
+
+
+                if (error.code === 1) {
+
+                    status.innerText =
+                        "📍 Location permission was denied. Please allow location access.";
+
+                }
+
+                else {
+
+                    status.innerText =
+                        "📍 Unable to get your location. Please try again.";
+
+                }
+
+            }
+
+        );
+
+    }
+
+
+    /* =========================================================
+       PAGE LOAD
+       ========================================================= */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function() {
+
+            loadDynamicResult();
+
+        }
+    );
+
+</script>
+
+
+</body>
+
+</html>

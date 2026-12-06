@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - AI Health Assistant</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Dashboard-only styles -->
+    <style>
+
+        /* Make profile avatar clickable */
+        .user-avatar {
+            cursor: pointer;
+        }
+
+
+        /* Notification popup */
+
+        #dashboardNotificationPanel {
+            width: 330px;
+            padding: 18px;
+
+            background: rgba(10, 22, 45, 0.97);
+
+            border: 1px solid rgba(255, 255, 255, 0.12);
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.45);
+
+            backdrop-filter: blur(18px);
+
+            color: #ffffff;
+        }
+
+
+        .dashboard-notification-title {
+            font-size: 18px;
+            font-weight: 700;
+
+            margin-bottom: 14px;
+        }
+
+
+        .dashboard-notification-item {
+            padding: 13px;
+
+            margin-top: 10px;
+
+            border-radius: 12px;
+
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+
+        .dashboard-notification-item strong {
+            display: block;
+
+            color: #ffffff;
+
+            margin-bottom: 5px;
+        }
+
+
+        .dashboard-notification-item span {
+            display: block;
+
+            color: #9fb0c8;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+        }
+        /* ==========================================
+           EMERGENCY CONTACTS POPUP
+           ========================================== */
+
+        #emergencyContactsPopup {
+            position: fixed;
+            inset: 0;
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(2, 8, 23, 0.72);
+
+            backdrop-filter: blur(8px);
+
+            z-index: 100000;
+        }
+
+
+        .emergency-popup-card {
+            width: min(420px, calc(100% - 40px));
+
+            padding: 28px;
+
+            border-radius: 22px;
+
+            background: linear-gradient(
+                145deg,
+                rgba(15, 30, 58, 0.98),
+                rgba(9, 20, 42, 0.98)
+            );
+
+            border: 1px solid rgba(255, 255, 255, 0.12);
+
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.55);
+
+            color: white;
+        }
+
+
+        .emergency-popup-card h2 {
+            margin: 0 0 8px;
+
+            font-size: 24px;
+        }
+
+
+        .emergency-popup-card > p {
+            margin: 0 0 20px;
+
+            color: #9fb0c8;
+
+            line-height: 1.5;
+        }
+
+
+        .emergency-contact-item {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            padding: 15px;
+
+            margin-top: 12px;
+
+            border-radius: 14px;
+
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+
+        .emergency-contact-info strong {
+            display: block;
+
+            color: white;
+
+            margin-bottom: 4px;
+        }
+
+
+        .emergency-contact-info span {
+            color: #9fb0c8;
+
+            font-size: 13px;
+        }
+
+
+        .emergency-call-btn {
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            min-width: 72px;
+
+            padding: 9px 13px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: linear-gradient(
+                135deg,
+                #16a6a1,
+                #3478f6
+            );
+
+            color: white;
+
+            font-weight: 700;
+
+            text-decoration: none;
+
+            cursor: pointer;
+        }
+
+
+        .emergency-close-btn {
+            width: 100%;
+
+            margin-top: 20px;
+
+            padding: 12px;
+
+            border: 1px solid rgba(255, 255, 255, 0.12);
+
+            border-radius: 12px;
+
+            background: rgba(255, 255, 255, 0.06);
+
+            color: white;
+
+            cursor: pointer;
+
+            font-weight: 600;
+        }
+
+
+        .emergency-close-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+
+</head>
+
+<body class="medical-dashboard">
+
+    <!-- Background medical atmosphere -->
+    <div class="medical-bg">
+        <div class="medical-glow glow-one"></div>
+        <div class="medical-glow glow-two"></div>
+        <div class="medical-glow glow-three"></div>
+
+        <div class="medical-icon icon-stethoscope">🩺</div>
+        <div class="medical-icon icon-heart">♡</div>
+        <div class="medical-icon icon-cross">✚</div>
+        <div class="medical-icon icon-pulse">〰︎</div>
+    </div>
+
+
+    <!-- SIDEBAR -->
+    <aside class="medical-sidebar">
+
+        <div class="medical-brand">
+            <div class="brand-icon">♡</div>
+
+            <div>
+                <strong>AI Health</strong>
+                <span>Assistant</span>
+            </div>
+        </div>
+
+
+        <nav class="medical-nav">
+
+            <a href="dashboard.html" class="medical-nav-item active">
+                <span>⌂</span>
+                Dashboard
+            </a>
+
+            <a href="assessment.html" class="medical-nav-item">
+    <span>☷</span>
+    New Assessment
+</a>
+
+            <a href="history.html" class="medical-nav-item">
+                <span>◷</span>
+                History
+            </a>
+
+            <a href="profile.html" class="medical-nav-item">
+                <span>♙</span>
+                Profile
+            </a>
+
+            <a href="report.html" class="medical-nav-item">
+                <span>▤</span>
+                Reports
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-health-card">
+                <div class="sidebar-heart">♥</div>
+
+                <div>
+                    <small>Health Status</small>
+                    <strong id="dashboardHealthStatus">Stay Healthy</strong>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="medical-main">
+
+        <!-- TOP BAR -->
+        <header class="medical-topbar">
+
+            <div class="welcome">
+
+                <div class="sun-icon">☀</div>
+
+                <div>
+                    <h3 id="dashboardGreeting">Hello, User!</h3>
+                    <p>
+                        Take care of your health, it's the most valuable asset.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="top-actions">
+
+                <span>▣ Sep 26, 2026</span>
+
+                <button class="notification-btn" id="notificationBtn" type="button">
+    ♧
+    <i></i>
+</button>
+
+                <div class="user-avatar" id="userAvatar" role="button" tabindex="0">
+    U
+</div>
+
+        </header>
+
+
+        <!-- DASHBOARD GRID -->
+        <section class="dashboard-grid">
+
+
+            <!-- HERO -->
+            <section class="health-hero">
+
+                <div class="hero-content">
+
+                    <div class="hero-badge">
+                        ✦ AI-POWERED HEALTH INSIGHTS
+                    </div>
+
+                    <h1>
+                        Your Health,
+                        <br>
+                        <span>Our AI Priority</span>
+                    </h1>
+
+                    <p>
+                        Get personalized health insights, symptom analysis,
+                        wellness recommendations and early risk awareness —
+                        all powered by AI.
+                    </p>
+
+
+                    <div class="hero-buttons">
+
+                        <a href="assessment.html"
+   class="hero-primary">
+    → Start New Assessment
+</a>
+
+                        <a href="report.html"
+                           class="hero-secondary">
+                            Learn More
+                            <span>▷</span>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MEDICAL VISUAL -->
+                <div class="hero-medical-image">
+
+                    <div class="medical-ring ring-one"></div>
+                    <div class="medical-ring ring-two"></div>
+
+                    <div class="stethoscope-art">
+                        🩺
+                    </div>
+
+                    <div class="floating-cross">✚</div>
+
+                    <div class="floating-heart">
+                        ♥
+                        <small>〰〰</small>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- QUICK ACTIONS -->
+            <section class="quick-actions">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Quick Actions</h2>
+                        <p>Get started with your health journey</p>
+                    </div>
+
+                    <span class="heading-icon">✦</span>
+
+                </div>
+
+
+                <a href="questions.html"
+                   class="quick-action action-teal">
+
+                    <div class="action-icon">♙</div>
+
+                    <div>
+                        <strong>Take Assessment</strong>
+                        <small>Check your symptoms</small>
+                    </div>
+
+                    <span>→</span>
+
+                </a>
+
+
+                <a href="history.html"
+                   class="quick-action action-blue">
+
+                    <div class="action-icon">▣</div>
+
+                    <div>
+                        <strong>View History</strong>
+                        <small>See your past reports</small>
+                    </div>
+
+                    <span>→</span>
+
+                </a>
+
+
+                <a href="#"
+                   class="quick-action action-purple">
+
+                    <div class="action-icon">✚</div>
+
+                    <div>
+                        <strong>Find Nearby Hospital</strong>
+                        <small>Get location & directions</small>
+                    </div>
+
+                    <span>→</span>
+
+                </a>
+
+
+                <a href="profile.html"
+                   class="quick-action action-pink">
+
+                    <div class="action-icon">♙</div>
+
+                    <div>
+                        <strong>Manage Profile</strong>
+                        <small>Update your information</small>
+                    </div>
+
+                    <span>→</span>
+
+                </a>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="health-stats">
+
+                <div class="health-stat stat-teal">
+
+                    <div class="stat-icon">♥</div>
+
+                    <span>Total Assessments</span>
+
+                    <strong id="totalAssessments">
+                        0
+                    </strong>
+
+                    <small>
+                        Your health journey
+                    </small>
+
+                </div>
+
+
+                <div class="health-stat stat-blue">
+
+                    <div class="stat-icon">✓</div>
+
+                    <span>Low Risk</span>
+
+                    <strong id="lowRisk">
+                        0
+                    </strong>
+
+                    <small>
+                        Positive indicators
+                    </small>
+
+                </div>
+
+
+                <div class="health-stat stat-purple">
+
+                    <div class="stat-icon">△</div>
+
+                    <span>Moderate Risk</span>
+
+                    <strong id="moderateRisk">
+                        0
+                    </strong>
+
+                    <small>
+                        Needs attention
+                    </small>
+
+                </div>
+
+
+                <div class="health-stat stat-pink">
+
+                    <div class="stat-icon">!</div>
+
+                    <span>High Risk</span>
+
+                    <strong id="highRisk">
+                        0
+                    </strong>
+
+                    <small>
+                        Review required
+                    </small>
+
+                </div>
+
+            </section>
+
+
+            <!-- RECENT INSIGHTS -->
+            <section class="recent-insights">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>
+                            〰 Recent Health Insights
+                        </h2>
+
+                        <p>
+                            Your latest assessment results and recommendations
+                        </p>
+
+                    </div>
+
+                    <a href="history.html">
+                        View All →
+                    </a>
+
+                </div>
+
+
+                <div class="insight-card">
+
+                    <div class="risk-circle">
+
+                        <div>
+
+                            <span>Risk Level</span>
+
+                            <strong id="dashboardRisk">
+                                —
+                            </strong>
+
+                            <small>△</small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="insight-information">
+
+                        <span class="insight-label">
+                            Latest Assessment
+                        </span>
+
+                        <h2 id="dashboardCondition">
+                            No assessment yet
+                        </h2>
+
+                        <p id="dashboardExplanation">
+                            Complete your first health assessment
+                            to see personalized AI-powered insights.
+                        </p>
+
+
+                        <div class="symptom-tags">
+
+                            <span>Health</span>
+                            <span>AI Analysis</span>
+                            <span>Wellness</span>
+
+                        </div>
+
+
+                        <a href="report.html"
+                           class="report-button">
+                            View Full Report →
+                        </a>
+
+                    </div>
+
+
+                    <div class="insight-decoration">
+
+                        <div class="virus-orb orb-one"></div>
+                        <div class="virus-orb orb-two"></div>
+                        <div class="virus-orb orb-three"></div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- HEALTH TIPS -->
+            <section class="health-tips">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>💡 Health Tips</h2>
+                        <p>Small steps, big changes</p>
+                    </div>
+
+                </div>
+
+
+                <div class="tip-card">
+
+                    <div class="tip-icon">
+                        ♡
+                    </div>
+
+                    <div>
+                        <strong>Stay Hydrated</strong>
+
+                        <p>
+                            Drink enough water throughout the day
+                            to support your overall health.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="tip-card">
+
+                    <div class="tip-icon blue-tip">
+                        ☀
+                    </div>
+
+                    <div>
+                        <strong>Stay Active</strong>
+
+                        <p>
+                            Regular movement can support physical
+                            and mental wellbeing.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="tip-card">
+
+                    <div class="tip-icon purple-tip">
+                        ◉
+                    </div>
+
+                    <div>
+                        <strong>Sleep Well</strong>
+
+                        <p>
+                            Maintain a consistent sleep schedule
+                            for better recovery.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- HEALTH CATEGORIES -->
+            <section class="health-categories">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>♡ Health Categories</h2>
+                        <p>Explore different health areas</p>
+                    </div>
+
+                </div>
+
+
+                <div class="category-grid">
+
+                    <div class="category respiratory">
+                        <span>◉</span>
+                        <div>
+                            <strong>Respiratory</strong>
+                            <small>Cold, Cough, Flu</small>
+                        </div>
+                        →
+                    </div>
+
+                    <div class="category cardio">
+                        <span>♥</span>
+                        <div>
+                            <strong>Cardiovascular</strong>
+                            <small>Heart Health</small>
+                        </div>
+                        →
+                    </div>
+
+                    <div class="category digestive">
+                        <span>●</span>
+                        <div>
+                            <strong>Digestive</strong>
+                            <small>Stomach, Gut</small>
+                        </div>
+                        →
+                    </div>
+
+                    <div class="category general">
+                        <span>♙</span>
+                        <div>
+                            <strong>General</strong>
+                            <small>Overall Wellness</small>
+                        </div>
+                        →
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- EMERGENCY -->
+            <section class="help-card">
+
+                <div class="help-icon">
+                    ♥
+                </div>
+
+                <div>
+
+                    <h2>Need Immediate Help?</h2>
+
+                    <p>
+                        In an emergency, please contact your
+                        nearest medical facility or emergency service.
+                    </p>
+
+                    <button class="emergency-button" id="emergencyContactsBtn" type="button">
+    ☎ Emergency Contacts
+</button>
+
+                </div>
+
+            </section>
+
+
+        </section>
+
+    </main>
+<script>
+    // =========================================================
+    // DASHBOARD ASSESSMENT DATA
+    // Uses the same assessmentHistory used by history.html
+    // =========================================================
+
+    function loadDashboardAssessmentData() {
+
+        let history = [];
+
+        try {
+            history = JSON.parse(
+                localStorage.getItem("assessmentHistory") || "[]"
+            );
+        } catch (error) {
+            history = [];
+        }
+
+
+        // -----------------------------------------------------
+        // SAFETY CHECK
+        // -----------------------------------------------------
+
+        if (!Array.isArray(history)) {
+            history = [];
+        }
+
+
+        // -----------------------------------------------------
+        // COUNT ASSESSMENTS
+        // -----------------------------------------------------
+
+        let totalCount = history.length;
+        let lowCount = 0;
+        let moderateCount = 0;
+        let highCount = 0;
+
+
+        history.forEach(function(item) {
+
+            const severity =
+                String(item.severity || "").toLowerCase();
+
+            const fever =
+                String(item.fever || "").toLowerCase();
+
+            const symptomChange =
+                String(item.symptomChange || "").toLowerCase();
+
+
+            // HIGH RISK
+            if (
+                severity === "severe" ||
+                severity === "high"
+            ) {
+
+                highCount++;
+
+            }
+
+            // MODERATE RISK
+            else if (
+                severity === "moderate" ||
+                fever === "yes" ||
+                symptomChange === "worse"
+            ) {
+
+                moderateCount++;
+
+            }
+
+            // LOW RISK
+            else {
+
+                lowCount++;
+
+            }
+
+        });
+
+
+        // -----------------------------------------------------
+        // UPDATE DASHBOARD STATISTICS
+        // -----------------------------------------------------
+
+        const totalElement =
+            document.getElementById("totalAssessments");
+
+        const lowElement =
+            document.getElementById("lowRisk");
+
+        const moderateElement =
+            document.getElementById("moderateRisk");
+
+        const highElement =
+            document.getElementById("highRisk");
+
+
+        if (totalElement) {
+            totalElement.textContent = totalCount;
+        }
+
+        if (lowElement) {
+            lowElement.textContent = lowCount;
+        }
+
+        if (moderateElement) {
+            moderateElement.textContent = moderateCount;
+        }
+
+        if (highElement) {
+            highElement.textContent = highCount;
+        }
+
+
+        // -----------------------------------------------------
+        // GET LATEST ASSESSMENT
+        // -----------------------------------------------------
+
+        if (history.length === 0) {
+            return;
+        }
+
+
+        const latest =
+            history[history.length - 1];
+
+
+        if (!latest) {
+            return;
+        }
+
+
+        // -----------------------------------------------------
+        // DETERMINE LATEST RISK
+        // Same logic used by history.html
+        // -----------------------------------------------------
+
+        const severity =
+            String(latest.severity || "").toLowerCase();
+
+        const fever =
+            String(latest.fever || "").toLowerCase();
+
+        const symptomChange =
+            String(latest.symptomChange || "").toLowerCase();
+
+
+        let latestRisk = "LOW";
+
+
+        if (
+            severity === "severe" ||
+            severity === "high"
+        ) {
+
+            latestRisk = "HIGH";
+
+        }
+
+        else if (
+            severity === "moderate" ||
+            fever === "yes" ||
+            symptomChange === "worse"
+        ) {
+
+            latestRisk = "MODERATE";
+
+        }
+
+        else {
+
+            latestRisk = "LOW";
+
+        }
+
+
+        // -----------------------------------------------------
+        // SHOW LATEST RISK
+        // -----------------------------------------------------
+
+        const riskElement =
+            document.getElementById("dashboardRisk");
+
+
+        if (riskElement) {
+
+            riskElement.textContent =
+                latestRisk;
+
+        }
+
+
+        // -----------------------------------------------------
+        // SHOW LATEST ASSESSMENT
+        // -----------------------------------------------------
+
+        const conditionElement =
+            document.getElementById("dashboardCondition");
+
+
+        if (conditionElement) {
+
+            let conditionText =
+                latest.symptoms || "Health Assessment";
+
+
+            conditionText =
+                String(conditionText).trim();
+
+
+            if (conditionText === "") {
+
+                conditionText =
+                    "Health Assessment";
+
+            }
+
+
+            conditionElement.textContent =
+                conditionText;
+
+        }
+
+
+        // -----------------------------------------------------
+        // SHOW LATEST ASSESSMENT INFORMATION
+        // Does not modify the existing Recent Health Insights
+        // layout. It only replaces the default placeholder text.
+        // -----------------------------------------------------
+
+        const explanationElement =
+            document.getElementById("dashboardExplanation");
+
+
+        if (explanationElement) {
+
+            let explanation = "";
+
+
+            if (latest.date) {
+
+                explanation =
+                    "Assessment completed on " +
+                    latest.date;
+
+            }
+
+
+            if (latest.duration) {
+
+                explanation +=
+                    " • Duration: " +
+                    latest.duration;
+
+            }
+
+
+            if (latest.severity) {
+
+                explanation +=
+                    " • Severity: " +
+                    latest.severity;
+
+            }
+
+
+            if (explanation.trim() === "") {
+
+                explanation =
+                    "Your latest health assessment has been recorded.";
+
+            }
+
+
+            explanationElement.textContent =
+                explanation;
+
+        }
+
+    }
+
+
+    // =========================================================
+    // RUN WHEN DASHBOARD LOADS
+    // =========================================================
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function() {
+
+            loadDashboardAssessmentData();
+
+        }
+    );
+
+
+    // =========================================================
+    // ALSO RUN IMMEDIATELY IF DOM IS ALREADY LOADED
+    // =========================================================
+
+    if (document.readyState !== "loading") {
+
+        loadDashboardAssessmentData();
+
+    }
+
+</script>
+<script>
+
+    // ==========================================
+    // PROFILE BUTTON
+    // ==========================================
+
+    const userAvatar =
+        document.getElementById("userAvatar");
+
+    if (userAvatar) {
+
+        userAvatar.addEventListener("click", function () {
+
+            window.location.href = "profile.html";
+
+        });
+
+        userAvatar.addEventListener("keydown", function (event) {
+
+            if (
+                event.key === "Enter" ||
+                event.key === " "
+            ) {
+
+                event.preventDefault();
+
+                window.location.href = "profile.html";
+
+            }
+
+        });
+
+    }
+
+
+    // ==========================================
+    // NOTIFICATION BUTTON
+    // ==========================================
+
+    const notificationBtn =
+        document.getElementById("notificationBtn");
+
+
+    if (notificationBtn) {
+
+        notificationBtn.addEventListener(
+            "click",
+            function (event) {
+
+                event.stopPropagation();
+
+                let existingPanel =
+                    document.getElementById(
+                        "dashboardNotificationPanel"
+                    );
+
+
+                // Close if already open
+                if (existingPanel) {
+
+                    existingPanel.remove();
+
+                    return;
+
+                }
+
+
+                const panel =
+                    document.createElement("div");
+
+
+                panel.id =
+                    "dashboardNotificationPanel";
+
+
+                panel.innerHTML = `
+
+                    <div class="dashboard-notification-title">
+                        🔔 Notifications
+                    </div>
+
+                    <div class="dashboard-notification-item">
+                        <strong>Health Assistant</strong>
+                        <span>
+                            Complete a health assessment to receive
+                            personalized AI health insights.
+                        </span>
+                    </div>
+
+                    <div class="dashboard-notification-item">
+                        <strong>Health Reminder</strong>
+                        <span>
+                            Keep tracking your symptoms and wellness
+                            regularly.
+                        </span>
+                    </div>
+
+                `;
+
+
+                document.body.appendChild(panel);
+
+
+                // Position panel below notification button
+                const rect =
+                    notificationBtn.getBoundingClientRect();
+
+
+                panel.style.position = "fixed";
+
+                panel.style.top =
+                    (rect.bottom + 12) + "px";
+
+                panel.style.right =
+                    Math.max(
+                        20,
+                        window.innerWidth - rect.right
+                    ) + "px";
+
+
+                panel.style.zIndex = "99999";
+
+
+                // Close when clicking outside
+                setTimeout(function () {
+
+                    document.addEventListener(
+                        "click",
+                        closeNotificationPanel,
+                        {
+                            once: true
+                        }
+                    );
+
+                }, 0);
+
+            }
+        );
+
+    }
+
+
+    function closeNotificationPanel(event) {
+
+        const panel =
+            document.getElementById(
+                "dashboardNotificationPanel"
+            );
+
+
+        if (
+            panel &&
+            !panel.contains(event.target) &&
+            event.target !== notificationBtn
+        ) {
+
+            panel.remove();
+
+        }
+
+    }
+
+</script>
+<script>
+    // Get the name saved from Profile
+    const savedUserName =
+        localStorage.getItem("userName") || "User";
+
+    const dashboardGreeting =
+        document.getElementById("dashboardGreeting");
+
+    if (dashboardGreeting) {
+        dashboardGreeting.textContent =
+            "Hello, " + savedUserName + "!";
+    }
+</script>
+<script>
+    // ==========================================
+    // DYNAMIC HEALTH STATUS
+    // ==========================================
+
+    function updateDashboardHealthStatus() {
+
+        let history = [];
+
+        try {
+            history = JSON.parse(
+                localStorage.getItem("assessmentHistory") || "[]"
+            );
+        } catch (error) {
+            history = [];
+        }
+
+        const statusElement =
+            document.getElementById("dashboardHealthStatus");
+
+        if (!statusElement) {
+            return;
+        }
+
+        // No assessment yet
+        if (!Array.isArray(history) || history.length === 0) {
+            statusElement.textContent = "Stay Healthy";
+            return;
+        }
+
+        // Get latest assessment
+        const latest =
+            history[history.length - 1];
+
+        const severity =
+            String(latest.severity || "").toLowerCase();
+
+        const fever =
+            String(latest.fever || "").toLowerCase();
+
+        const symptomChange =
+            String(latest.symptomChange || "").toLowerCase();
+
+
+        // HIGH RISK
+        if (
+            severity === "severe" ||
+            severity === "high"
+        ) {
+
+            statusElement.textContent =
+                "Health Attention Required";
+
+        }
+
+        // MODERATE RISK
+        else if (
+            severity === "moderate" ||
+            fever === "yes" ||
+            symptomChange === "worse"
+        ) {
+
+            statusElement.textContent =
+                "Take Care of Your Health";
+
+        }
+
+        // LOW RISK
+        else {
+
+            statusElement.textContent =
+                "Stay Healthy";
+
+        }
+    }
+
+
+    // Run when dashboard loads
+    document.addEventListener(
+        "DOMContentLoaded",
+        function () {
+            updateDashboardHealthStatus();
+        }
+    );
+</script>
+<!-- ==========================================
+     EMERGENCY CONTACTS POPUP
+     ========================================== -->
+
+<div id="emergencyContactsPopup">
+
+    <div class="emergency-popup-card">
+
+        <h2>☎ Emergency Contacts</h2>
+
+        <p>
+            If you are experiencing a medical emergency,
+            contact emergency services immediately.
+        </p>
+
+
+        <div class="emergency-contact-item">
+
+            <div class="emergency-contact-info">
+
+                <strong>Emergency Services</strong>
+
+                <span>
+                    India Emergency Number
+                </span>
+
+            </div>
+
+            <a
+                href="tel:112"
+                class="emergency-call-btn">
+                Call 112
+            </a>
+
+        </div>
+
+
+        <div class="emergency-contact-item">
+
+            <div class="emergency-contact-info">
+
+                <strong>Ambulance</strong>
+
+                <span>
+                    Emergency medical assistance
+                </span>
+
+            </div>
+
+            <a
+                href="tel:108"
+                class="emergency-call-btn">
+                Call 108
+            </a>
+
+        </div>
+
+
+        <button
+            type="button"
+            class="emergency-close-btn"
+            id="closeEmergencyPopup">
+
+            Close
+
+        </button>
+
+    </div>
+
+</div>
+<script>
+    // ==========================================
+    // EMERGENCY CONTACTS POPUP
+    // ==========================================
+
+    const emergencyContactsBtn =
+        document.getElementById("emergencyContactsBtn");
+
+    const emergencyContactsPopup =
+        document.getElementById("emergencyContactsPopup");
+
+    const closeEmergencyPopup =
+        document.getElementById("closeEmergencyPopup");
+
+
+    // Open popup
+    if (emergencyContactsBtn && emergencyContactsPopup) {
+
+        emergencyContactsBtn.addEventListener(
+            "click",
+            function () {
+
+                emergencyContactsPopup.style.display = "flex";
+
+            }
+        );
+
+    }
+
+
+    // Close popup using Close button
+    if (closeEmergencyPopup && emergencyContactsPopup) {
+
+        closeEmergencyPopup.addEventListener(
+            "click",
+            function () {
+
+                emergencyContactsPopup.style.display = "none";
+
+            }
+        );
+
+    }
+
+
+    // Close popup by clicking outside the card
+    if (emergencyContactsPopup) {
+
+        emergencyContactsPopup.addEventListener(
+            "click",
+            function (event) {
+
+                if (
+                    event.target === emergencyContactsPopup
+                ) {
+
+                    emergencyContactsPopup.style.display = "none";
+
+                }
+
+            }
+        );
+
+    }
+
+
+    // Close popup with Escape key
+    document.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (
+                event.key === "Escape" &&
+                emergencyContactsPopup
+            ) {
+
+                emergencyContactsPopup.style.display = "none";
+
+            }
+
+        }
+    );
+
+</script>
+</body>
+
+
+</html>

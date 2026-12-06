@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Health Report - AI Health Assistant</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">🤖 AI Health Assistant</div>
+
+    <nav>
+        <a href="index.html" data-i18n="home">Home</a>
+        <a href="dashboard.html" data-i18n="dashboard">Dashboard</a>
+        <a href="history.html" data-i18n="history">History</a>
+        <a href="profile.html" data-i18n="profile">Profile</a>
+    </nav>
+
+</header>
+
+
+<main class="report-page">
+
+    <div class="report-header">
+
+        <div>
+
+            <h1 data-i18n="aiHealthReport">
+                📄 AI Health Report
+            </h1>
+
+            <p data-i18n="reportSubtitle">
+                Your assessment summary and educational health guidance.
+            </p>
+
+        </div>
+
+
+        <button
+            class="primary-btn"
+            onclick="window.print()"
+            data-i18n="printSavePDF"
+        >
+            🖨️ Print / Save PDF
+        </button>
+
+    </div>
+
+
+    <section class="report-card">
+
+        <div class="report-title">
+
+            <div>
+
+                <h2 data-i18n="healthAssessmentReport">
+                    Health Assessment Report
+                </h2>
+
+                <p>
+                    AI Health Assistant
+                </p>
+
+            </div>
+
+
+            <div class="report-date">
+
+                <strong data-i18n="date">
+                    Date
+                </strong>
+
+                <p id="reportDate">
+                    Loading...
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <hr>
+
+
+        <!-- USER INFORMATION -->
+
+        <section class="report-section">
+
+            <h2 data-i18n="userInformation">
+                👤 User Information
+            </h2>
+
+
+            <div class="report-grid">
+
+                <div>
+
+                    <strong data-i18n="name">
+                        Name
+                    </strong>
+
+                    <p id="reportName">
+                        Not provided
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <strong data-i18n="age">
+                        Age
+                    </strong>
+
+                    <p id="reportAge">
+                        Not provided
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <strong data-i18n="gender">
+                        Gender
+                    </strong>
+
+                    <p id="reportGender">
+                        Not provided
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <strong data-i18n="language">
+                        Language
+                    </strong>
+
+                    <p id="reportLanguage">
+                        Not provided
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SYMPTOMS -->
+
+        <section class="report-section">
+
+            <h2 data-i18n="symptoms">
+                🩺 Symptoms
+            </h2>
+
+
+            <div class="report-box">
+
+                <p id="reportSymptoms">
+                    Loading...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOLLOW UP -->
+
+        <section class="report-section">
+
+            <h2 data-i18n="followUpInformation">
+                💬 Follow-up Information
+            </h2>
+
+
+            <div class="report-box">
+
+                <p>
+                    <strong data-i18n="duration">
+                        Duration:
+                    </strong>
+
+                    <span id="reportDuration">
+                        Not provided
+                    </span>
+                </p>
+
+
+                <p>
+                    <strong data-i18n="severity">
+                        Severity:
+                    </strong>
+
+                    <span id="reportSeverity">
+                        Not provided
+                    </span>
+                </p>
+
+
+                <p>
+                    <strong data-i18n="fever">
+                        Fever:
+                    </strong>
+
+                    <span id="reportFever">
+                        Not provided
+                    </span>
+                </p>
+
+
+                <p>
+                    <strong data-i18n="symptomsGetting">
+                        Symptoms getting:
+                    </strong>
+
+                    <span id="reportChange">
+                        Not provided
+                    </span>
+                </p>
+
+
+                <p>
+                    <strong data-i18n="additionalSymptoms">
+                        Additional symptoms:
+                    </strong>
+
+                    <span id="reportOtherSymptoms">
+                        None reported
+                    </span>
+                </p>
+
+
+                <p>
+                    <strong data-i18n="medicineTaken">
+                        Medicine taken:
+                    </strong>
+
+                    <span id="reportMedicine">
+                        Not provided
+                    </span>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- AI ASSESSMENT -->
+
+        <section class="report-section">
+
+            <h2 data-i18n="aiAssessment">
+                🤖 AI Assessment
+            </h2>
+
+
+            <div class="assessment-result">
+
+                <div>
+
+                    <strong data-i18n="possibleCondition">
+                        Possible Condition
+                    </strong>
+
+                    <p id="reportCondition">
+                        Analyzing...
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <strong data-i18n="riskLevel">
+                        Risk Level
+                    </strong>
+
+                    <p id="reportRisk">
+                        Analyzing...
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <strong data-i18n="assessmentCompleteness">
+                        Assessment Completeness
+                    </strong>
+
+                    <p id="reportConfidence">
+                        Calculating...
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WHY AI SUGGESTED -->
+
+        <section class="report-section">
+
+            <h2 data-i18n="whyAISuggested">
+                🧠 Why AI Suggested This
+            </h2>
+
+
+            <ul id="reportReasons">
+
+                <li data-i18n="analyzingAssessment">
+                    Analyzing your assessment information...
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- GUIDANCE -->
+
+        <section class="report-section">
+
+            <h2 data-i18n="personalizedGuidance">
+                🍎 Personalized Guidance
+            </h2>
+
+
+            <ul id="reportGuidance">
+
+                <li data-i18n="analyzingAssessment">
+                    Analyzing your assessment...
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- MEDICAL HELP -->
+
+        <section class="report-section">
+
+            <h2 data-i18n="whenSeekMedicalHelp">
+                🚨 When to Seek Medical Help
+            </h2>
+
+
+            <div class="emergency-card">
+
+                <p data-i18n="medicalHelpText">
+                    Seek immediate professional medical attention if severe
+                    or concerning symptoms develop, such as difficulty
+                    breathing, severe chest pain, loss of consciousness,
+                    heavy bleeding, seizures, or other emergency symptoms.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- DISCLAIMER -->
+
+        <section class="report-section">
+
+            <h2 data-i18n="medicalDisclaimer">
+                ⚠️ Medical Disclaimer
+            </h2>
+
+
+            <div class="disclaimer-box">
+
+                <p data-i18n="reportDisclaimer">
+                    This report is generated by an AI-based educational
+                    health guidance system. It does not provide a medical
+                    diagnosis and should not replace advice, diagnosis,
+                    or treatment from a qualified healthcare professional.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <div class="report-footer">
+
+            <p data-i18n="generatedBy">
+                Generated by AI Health Assistant
+            </p>
+
+
+            <p>
+
+                <span data-i18n="dateTime">
+                    Date & Time:
+                </span>
+
+                <span id="reportDateTime">
+                    Loading...
+                </span>
+
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <p>
+        © 2026 AI Health Assistant
+    </p>
+
+    <p data-i18n="footerEducational">
+        For educational purposes only.
+    </p>
+
+</footer>
+
+
+<script src="js/script.js"></script>
+
+
+<script>
+
+    // ==========================================
+    // LANGUAGE
+    // ==========================================
+
+    const language =
+        localStorage.getItem("userLanguage") || "english";
+
+
+    // ==========================================
+    // TRANSLATIONS FOR REPORT
+    // ==========================================
+
+    const reportTranslations = {
+
+        english: {
+
+            notProvided: "Not provided",
+            noSymptoms: "No symptoms entered",
+            noneReported: "None reported",
+
+            sinceToday: "Since today",
+            oneTwoDays: "1–2 days",
+            threeSevenDays: "3–7 days",
+            oneTwoWeeks: "1–2 weeks",
+            moreThanTwoWeeks: "More than 2 weeks",
+
+            female: "Female",
+            male: "Male",
+            other: "Other",
+            preferNot: "Prefer not to say",
+
+            yes: "Yes",
+            no: "No",
+
+            better: "Getting better",
+            same: "Staying the same",
+            worse: "Getting worse",
+
+            low: "LOW",
+            moderate: "MODERATE",
+            high: "HIGH",
+
+            generalPattern: "General symptom pattern",
+            digestivePattern: "Digestive-related symptom pattern",
+            respiratoryPattern: "Respiratory-related symptom pattern",
+            headachePattern: "Headache-related symptom pattern",
+            feverPattern: "Fever / general infection-like symptom pattern",
+
+            symptomEntered: "Symptoms entered: ",
+            additionalSymptoms: "Additional symptoms: ",
+            feverYes: "You reported having fever.",
+            feverNo: "You reported no fever.",
+            durationReason: "Symptom duration: ",
+            severityReason: "Reported severity: ",
+            changeReason: "Symptoms are reported as: ",
+            medicineYes: "You reported taking medicine for the symptoms.",
+            medicineNo: "You reported not taking medicine for the symptoms.",
+
+            hydration: "Stay adequately hydrated.",
+            rest: "Get adequate rest and monitor your symptoms.",
+            lightMeals: "Prefer light, easy-to-digest meals.",
+            feverMonitor: "Monitor your temperature and watch for worsening symptoms.",
+            medicalAttention: "Because concerning or severe symptoms were reported, seek medical attention promptly.",
+            consultDoctor: "Consult a qualified healthcare professional if symptoms persist, worsen, or new concerning symptoms appear.",
+
+            vomitingHydration: "Stay hydrated with water and suitable fluids.",
+            respiratoryHydration: "Stay hydrated and drink comfortable fluids.",
+            respiratoryRest: "Get adequate rest."
+
+        },
+
+
+        telugu: {
+
+            notProvided: "అందించలేదు",
+            noSymptoms: "లక్షణాలు నమోదు చేయలేదు",
+            noneReported: "ఏవీ నివేదించలేదు",
+
+            sinceToday: "ఈ రోజు నుండి",
+            oneTwoDays: "1–2 రోజులుగా",
+            threeSevenDays: "3–7 రోజులుగా",
+            oneTwoWeeks: "1–2 వారాలుగా",
+            moreThanTwoWeeks: "2 వారాల కంటే ఎక్కువ",
+
+            female: "స్త్రీ",
+            male: "పురుషుడు",
+            other: "ఇతర",
+            preferNot: "చెప్పకూడదనుకుంటున్నాను",
+
+            yes: "అవును",
+            no: "కాదు",
+
+            better: "మెరుగుపడుతున్నాయి",
+            same: "అలాగే ఉన్నాయి",
+            worse: "తీవ్రంగా మారుతున్నాయి",
+
+            low: "తక్కువ",
+            moderate: "మధ్యస్థ",
+            high: "అధిక",
+
+            generalPattern: "సాధారణ లక్షణాల నమూనా",
+            digestivePattern: "జీర్ణవ్యవస్థకు సంబంధించిన లక్షణాల నమూనా",
+            respiratoryPattern: "శ్వాసకోశానికి సంబంధించిన లక్షణాల నమూనా",
+            headachePattern: "తలనొప్పికి సంబంధించిన లక్షణాల నమూనా",
+            feverPattern: "జ్వరం / సాధారణ ఇన్ఫెక్షన్ వంటి లక్షణాల నమూనా",
+
+            symptomEntered: "నమోదు చేసిన లక్షణాలు: ",
+            additionalSymptoms: "అదనపు లక్షణాలు: ",
+            feverYes: "మీకు జ్వరం ఉందని తెలిపారు.",
+            feverNo: "మీకు జ్వరం లేదని తెలిపారు.",
+            durationReason: "లక్షణాల వ్యవధి: ",
+            severityReason: "తెలిపిన తీవ్రత: ",
+            changeReason: "లక్షణాల పరిస్థితి: ",
+            medicineYes: "ఈ లక్షణాల కోసం మందులు తీసుకున్నట్లు తెలిపారు.",
+            medicineNo: "ఈ లక్షణాల కోసం మందులు తీసుకోలేదని తెలిపారు.",
+
+            hydration: "తగినంత నీరు మరియు ద్రవాలు తీసుకోండి.",
+            rest: "తగినంత విశ్రాంతి తీసుకుని లక్షణాలను గమనించండి.",
+            lightMeals: "తేలికగా జీర్ణమయ్యే ఆహారం తీసుకోవడం మంచిది.",
+            feverMonitor: "మీ శరీర ఉష్ణోగ్రతను గమనించండి మరియు లక్షణాలు తీవ్రం అవుతున్నాయా చూడండి.",
+            medicalAttention: "తీవ్రమైన లేదా ఆందోళన కలిగించే లక్షణాలు ఉన్నందున త్వరగా వైద్య సహాయం పొందండి.",
+            consultDoctor: "లక్షణాలు కొనసాగితే, తీవ్రంగా మారితే లేదా కొత్త ఆందోళనకరమైన లక్షణాలు కనిపిస్తే అర్హత కలిగిన వైద్య నిపుణుడిని సంప్రదించండి.",
+
+            vomitingHydration: "నీరు మరియు తగిన ద్రవాలు తీసుకుంటూ హైడ్రేటెడ్‌గా ఉండండి.",
+            respiratoryHydration: "తగినంత ద్రవాలు తీసుకోండి.",
+            respiratoryRest: "తగినంత విశ్రాంతి తీసుకోండి."
+
+        },
+
+
+        hindi: {
+
+            notProvided: "उपलब्ध नहीं",
+            noSymptoms: "कोई लक्षण दर्ज नहीं किए गए",
+            noneReported: "कोई जानकारी नहीं दी गई",
+
+            sinceToday: "आज से",
+            oneTwoDays: "1–2 दिनों से",
+            threeSevenDays: "3–7 दिनों से",
+            oneTwoWeeks: "1–2 सप्ताह से",
+            moreThanTwoWeeks: "2 सप्ताह से अधिक",
+
+            female: "महिला",
+            male: "पुरुष",
+            other: "अन्य",
+            preferNot: "बताना नहीं चाहते",
+
+            yes: "हाँ",
+            no: "नहीं",
+
+            better: "बेहतर हो रहे हैं",
+            same: "वैसे ही हैं",
+            worse: "बिगड़ रहे हैं",
+
+            low: "कम",
+            moderate: "मध्यम",
+            high: "उच्च",
+
+            generalPattern: "सामान्य लक्षण पैटर्न",
+            digestivePattern: "पाचन संबंधी लक्षण पैटर्न",
+            respiratoryPattern: "श्वसन संबंधी लक्षण पैटर्न",
+            headachePattern: "सिरदर्द संबंधी लक्षण पैटर्न",
+            feverPattern: "बुखार / सामान्य संक्रमण जैसे लक्षणों का पैटर्न",
+
+            symptomEntered: "दर्ज किए गए लक्षण: ",
+            additionalSymptoms: "अतिरिक्त लक्षण: ",
+            feverYes: "आपने बुखार होने की जानकारी दी है।",
+            feverNo: "आपने बुखार न होने की जानकारी दी है।",
+            durationReason: "लक्षणों की अवधि: ",
+            severityReason: "बताई गई गंभीरता: ",
+            changeReason: "लक्षणों की स्थिति: ",
+            medicineYes: "आपने इन लक्षणों के लिए दवा लेने की जानकारी दी है।",
+            medicineNo: "आपने इन लक्षणों के लिए दवा नहीं लेने की जानकारी दी है।",
+
+            hydration: "पर्याप्त पानी और तरल पदार्थ लें।",
+            rest: "पर्याप्त आराम करें और अपने लक्षणों पर नज़र रखें।",
+            lightMeals: "हल्का और आसानी से पचने वाला भोजन लें।",
+            feverMonitor: "अपने तापमान पर नज़र रखें और लक्षण बिगड़ने पर ध्यान दें।",
+            medicalAttention: "गंभीर या चिंताजनक लक्षण बताए गए हैं, इसलिए जल्द चिकित्सा सहायता लें।",
+            consultDoctor: "यदि लक्षण बने रहें, बिगड़ें या नए चिंताजनक लक्षण दिखाई दें, तो योग्य स्वास्थ्य विशेषज्ञ से संपर्क करें।",
+
+            vomitingHydration: "पानी और उपयुक्त तरल पदार्थ लेते रहें।",
+            respiratoryHydration: "पर्याप्त तरल पदार्थ लेते रहें।",
+            respiratoryRest: "पर्याप्त आराम करें।"
+
+        }
+
+    };
+
+
+    const t =
+        reportTranslations[language] ||
+        reportTranslations.english;
+
+
+    // ==========================================
+    // GET STORED DATA
+    // ==========================================
+
+    const symptoms =
+        (localStorage.getItem("userSymptoms") || "").trim();
+
+
+    const age =
+        localStorage.getItem("assessmentAge") ||
+        localStorage.getItem("userAge") ||
+        "";
+
+
+    const gender =
+        localStorage.getItem("assessmentGender") ||
+        localStorage.getItem("userGender") ||
+        "";
+
+
+    /*
+     * Duration can be stored using different keys
+     * depending on which assessment flow was used.
+     */
+    const duration =
+        localStorage.getItem("userDuration") ||
+        localStorage.getItem("assessmentDuration") ||
+        localStorage.getItem("duration") ||
+        "";
+
+
+    /*
+     * Some versions of the assessment also store
+     * a display version of duration.
+     */
+    const durationDisplay =
+        localStorage.getItem("durationDisplay") ||
+        localStorage.getItem("assessmentDurationDisplay") ||
+        "";
+
+
+    /*
+     * Severity can also be stored using different keys.
+     */
+    const severity =
+        localStorage.getItem("userSeverity") ||
+        localStorage.getItem("assessmentSeverity") ||
+        localStorage.getItem("severity") ||
+        "";
+
+
+    /*
+     * Some versions of the assessment also store
+     * a display version of severity.
+     */
+    const severityDisplay =
+        localStorage.getItem("severityDisplay") ||
+        localStorage.getItem("assessmentSeverityDisplay") ||
+        "";
+
+
+    const fever =
+        localStorage.getItem("fever") || "";
+
+
+    const symptomChange =
+        localStorage.getItem("symptomChange") || "";
+
+
+    const otherSymptoms =
+        (localStorage.getItem("otherSymptoms") || "").trim();
+
+
+    const medicineTaken =
+        localStorage.getItem("medicineTaken") || "";
+
+
+    // ==========================================
+    // USER INFORMATION
+    // ==========================================
+
+    // NAME
+
+    const savedName =
+        localStorage.getItem("assessmentName") ||
+        localStorage.getItem("userName") ||
+        localStorage.getItem("fullName") ||
+        "";
+
+
+    document.getElementById("reportName").innerText =
+        savedName.trim() ||
+        t.notProvided;
+
+
+    // AGE
+
+    document.getElementById("reportAge").innerText =
+        age ||
+        t.notProvided;
+
+
+    // GENDER
+
+    const genderTranslations = {
+
+        female: t.female,
+        male: t.male,
+        other: t.other,
+        prefer_not: t.preferNot
+
+    };
+
+
+    const normalizedGender =
+        String(gender)
+            .trim()
+            .toLowerCase();
+
+
+    document.getElementById("reportGender").innerText =
+        genderTranslations[normalizedGender] ||
+        gender ||
+        t.notProvided;
+
+
+    // LANGUAGE
+
+    const languageNames = {
+
+        english: "English",
+        telugu: "Telugu",
+        hindi: "Hindi"
+
+    };
+
+
+    document.getElementById("reportLanguage").innerText =
+        languageNames[language] ||
+        t.notProvided;
+
+
+    // ==========================================
+    // SYMPTOMS
+    // ==========================================
+
+    document.getElementById("reportSymptoms").innerText =
+        symptoms ||
+        t.noSymptoms;
+
+
+    // ==========================================
+    // DURATION
+    // ==========================================
+
+    const durationText = {
+
+        "today": t.sinceToday,
+
+        "1-2": t.oneTwoDays,
+
+        "3-7": t.threeSevenDays,
+
+        "1-2weeks": t.oneTwoWeeks,
+
+        "more": t.moreThanTwoWeeks
+
+    };
+
+
+    const normalizedDuration =
+        String(duration)
+            .trim()
+            .toLowerCase();
+
+
+    /*
+     * First use the known translation.
+     * If the stored value is not one of the known keys,
+     * use durationDisplay or the original stored value.
+     */
+    const displayDuration =
+        durationText[normalizedDuration] ||
+        durationDisplay ||
+        duration ||
+        t.notProvided;
+
+
+    document.getElementById("reportDuration").innerText =
+        displayDuration;
+
+
+    // ==========================================
+    // SEVERITY
+    // ==========================================
+
+    const normalizedSeverity =
+        String(severity)
+            .trim()
+            .toLowerCase();
+
+
+    const severityDisplayText = {
+
+        low: t.low,
+
+        moderate: t.moderate,
+
+        high: t.high,
+
+        severe: t.high
+
+    };
+
+
+    const displaySeverity =
+        severityDisplayText[normalizedSeverity] ||
+        severityDisplay ||
+        severity ||
+        t.notProvided;
+
+
+    document.getElementById("reportSeverity").innerText =
+        displaySeverity;
+
+
+    // ==========================================
+    // FOLLOW-UP INFORMATION
+    // ==========================================
+
+    const normalizedFever =
+        String(fever)
+            .trim()
+            .toLowerCase();
+
+
+    document.getElementById("reportFever").innerText =
+
+        normalizedFever === "yes"
+            ? t.yes
+            : normalizedFever === "no"
+                ? t.no
+                : t.notProvided;
+
+
+    const changeTranslations = {
+
+        better: t.better,
+        same: t.same,
+        worse: t.worse
+
+    };
+
+
+    const normalizedSymptomChange =
+        String(symptomChange)
+            .trim()
+            .toLowerCase();
+
+
+    document.getElementById("reportChange").innerText =
+        changeTranslations[normalizedSymptomChange] ||
+        symptomChange ||
+        t.notProvided;
+
+
+    document.getElementById("reportOtherSymptoms").innerText =
+        otherSymptoms ||
+        t.noneReported;
+
+
+    const normalizedMedicine =
+        String(medicineTaken)
+            .trim()
+            .toLowerCase();
+
+
+    document.getElementById("reportMedicine").innerText =
+
+        normalizedMedicine === "yes"
+            ? t.yes
+            : normalizedMedicine === "no"
+                ? t.no
+                : t.notProvided;
+
+
+    // ==========================================
+    // COMBINE SYMPTOMS
+    // ==========================================
+
+    const allSymptoms =
+        (
+            symptoms +
+            " " +
+            otherSymptoms
+        ).toLowerCase();
+
+
+    function containsAny(text, words) {
+
+        return words.some(function(word) {
+
+            return text.includes(word);
+
+        });
+
+    }
+
+
+    // ==========================================
+    // CONDITION
+    // ==========================================
+
+    let condition =
+        t.generalPattern;
+
+
+    if (
+        containsAny(allSymptoms, [
+
+            "stomach",
+            "abdominal",
+            "abdomen",
+            "vomiting",
+            "nausea",
+            "diarrhea",
+            "loose motion"
+
+        ])
+    ) {
+
+        condition =
+            t.digestivePattern;
+
+    }
+
+    else if (
+        containsAny(allSymptoms, [
+
+            "cough",
+            "cold",
+            "sore throat",
+            "runny nose",
+            "blocked nose"
+
+        ])
+    ) {
+
+        condition =
+            t.respiratoryPattern;
+
+    }
+
+    else if (
+        containsAny(allSymptoms, [
+
+            "headache",
+            "migraine"
+
+        ])
+    ) {
+
+        condition =
+            t.headachePattern;
+
+    }
+
+    else if (
+        containsAny(allSymptoms, [
+
+            "fever",
+            "temperature",
+            "chills",
+            "body pain",
+            "fatigue"
+
+        ])
+    ) {
+
+        condition =
+            t.feverPattern;
+
+    }
+
+
+    document.getElementById("reportCondition").innerText =
+        condition;
+
+
+    // ==========================================
+    // RISK
+    // ==========================================
+
+    let risk = "LOW";
+    let riskEmoji = "🟢";
+
+
+    const severeSymptoms =
+        containsAny(allSymptoms, [
+
+            "difficulty breathing",
+            "breathing difficulty",
+            "shortness of breath",
+            "severe chest pain",
+            "chest pain",
+            "fainting",
+            "unconscious",
+            "seizure",
+            "heavy bleeding"
+
+        ]);
+
+
+    if (
+        severeSymptoms ||
+        normalizedSeverity === "severe" ||
+        normalizedSeverity === "high"
+    ) {
+
+        risk = "HIGH";
+        riskEmoji = "🔴";
+
+    }
+
+    else if (
+        normalizedSeverity === "moderate" ||
+        normalizedFever === "yes" ||
+        normalizedSymptomChange === "worse"
+    ) {
+
+        risk = "MODERATE";
+        riskEmoji = "🟡";
+
+    }
+
+
+    const riskText = {
+
+        LOW: t.low,
+        MODERATE: t.moderate,
+        HIGH: t.high
+
+    };
+
+
+    document.getElementById("reportRisk").innerText =
+        riskEmoji +
+        " " +
+        riskText[risk];
+
+
+    // ==========================================
+    // ASSESSMENT COMPLETENESS
+    // ==========================================
+
+    let score = 0;
+
+
+    if (symptoms) score += 30;
+
+    if (age) score += 10;
+
+    if (gender) score += 10;
+
+    if (duration) score += 15;
+
+    if (severity) score += 15;
+
+    if (fever) score += 10;
+
+    if (symptomChange) score += 5;
+
+    if (otherSymptoms) score += 5;
+
+
+    document.getElementById("reportConfidence").innerText =
+        score + "%";
+
+
+    // ==========================================
+    // REASONS
+    // ==========================================
+
+    const reasons =
+        document.getElementById("reportReasons");
+
+
+    reasons.innerHTML = "";
+
+
+    if (symptoms) {
+
+        reasons.innerHTML +=
+            "<li>🩺 " +
+            t.symptomEntered +
+            symptoms +
+            "</li>";
+
+    }
+
+
+    if (otherSymptoms) {
+
+        reasons.innerHTML +=
+            "<li>➕ " +
+            t.additionalSymptoms +
+            otherSymptoms +
+            "</li>";
+
+    }
+
+
+    if (normalizedFever === "yes") {
+
+        reasons.innerHTML +=
+            "<li>🌡️ " +
+            t.feverYes +
+            "</li>";
+
+    }
+
+    else if (normalizedFever === "no") {
+
+        reasons.innerHTML +=
+            "<li>🌡️ " +
+            t.feverNo +
+            "</li>";
+
+    }
+
+
+    if (duration) {
+
+        reasons.innerHTML +=
+            "<li>⏱️ " +
+            t.durationReason +
+            displayDuration +
+            "</li>";
+
+    }
+
+
+    if (severity) {
+
+        reasons.innerHTML +=
+            "<li>📊 " +
+            t.severityReason +
+            displaySeverity +
+            "</li>";
+
+    }
+
+
+    if (symptomChange) {
+
+        reasons.innerHTML +=
+            "<li>📈 " +
+            t.changeReason +
+            (
+                changeTranslations[normalizedSymptomChange] ||
+                symptomChange
+            ) +
+            "</li>";
+
+    }
+
+
+    if (normalizedMedicine === "yes") {
+
+        reasons.innerHTML +=
+            "<li>💊 " +
+            t.medicineYes +
+            "</li>";
+
+    }
+
+    else if (normalizedMedicine === "no") {
+
+        reasons.innerHTML +=
+            "<li>💊 " +
+            t.medicineNo +
+            "</li>";
+
+    }
+
+
+    // ==========================================
+    // PERSONALIZED GUIDANCE
+    // ==========================================
+
+    const guidance =
+        document.getElementById("reportGuidance");
+
+
+    guidance.innerHTML = "";
+
+
+    if (
+        containsAny(allSymptoms, [
+
+            "vomiting",
+            "diarrhea",
+            "loose motion"
+
+        ])
+    ) {
+
+        guidance.innerHTML +=
+            "<li>💧 " +
+            t.vomitingHydration +
+            "</li>";
+
+
+        guidance.innerHTML +=
+            "<li>🥗 " +
+            t.lightMeals +
+            "</li>";
+
+    }
+
+    else if (
+        containsAny(allSymptoms, [
+
+            "cough",
+            "cold",
+            "sore throat"
+
+        ])
+    ) {
+
+        guidance.innerHTML +=
+            "<li>💧 " +
+            t.respiratoryHydration +
+            "</li>";
+
+
+        guidance.innerHTML +=
+            "<li>😴 " +
+            t.respiratoryRest +
+            "</li>";
+
+    }
+
+    else {
+
+        guidance.innerHTML +=
+            "<li>💧 " +
+            t.hydration +
+            "</li>";
+
+
+        guidance.innerHTML +=
+            "<li>😴 " +
+            t.rest +
+            "</li>";
+
+    }
+
+
+    if (normalizedFever === "yes") {
+
+        guidance.innerHTML +=
+            "<li>🌡️ " +
+            t.feverMonitor +
+            "</li>";
+
+    }
+
+
+    if (risk === "HIGH") {
+
+        guidance.innerHTML +=
+            "<li>🚨 " +
+            t.medicalAttention +
+            "</li>";
+
+    }
+
+    else {
+
+        guidance.innerHTML +=
+            "<li>🩺 " +
+            t.consultDoctor +
+            "</li>";
+
+    }
+
+
+    // ==========================================
+    // DATE & TIME
+    // ==========================================
+
+    const now = new Date();
+
+
+    const dateOptions = {
+
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+
+    };
+
+
+    const localeMap = {
+
+        english: "en-IN",
+        telugu: "te-IN",
+        hindi: "hi-IN"
+
+    };
+
+
+    const reportLocale =
+        localeMap[language] ||
+        "en-IN";
+
+
+    document.getElementById("reportDate").innerText =
+        now.toLocaleDateString(
+            reportLocale,
+            dateOptions
+        );
+
+
+    document.getElementById("reportDateTime").innerText =
+        now.toLocaleString(
+            reportLocale
+        );
+
+</script>
+
+
+</body>
+</html>

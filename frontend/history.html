@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Assessment History - AI Health Assistant</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- =====================================================
+         HISTORY PAGE FIX
+         Fixes the white "Your Health Data" section.
+         This override is intentionally kept inside history.html
+         so css/style.css does not need to be changed.
+         ===================================================== -->
+
+    <style>
+
+        /* =====================================================
+           FIX WHITE HEALTH DATA CARD
+           ===================================================== */
+
+        .history-page .empty-history {
+            background: linear-gradient(
+                135deg,
+                rgba(17, 26, 45, 0.98),
+                rgba(13, 22, 40, 0.98)
+            ) !important;
+
+            color: #f4f7ff !important;
+
+            border: 1px solid rgba(255, 255, 255, 0.10) !important;
+
+            border-radius: 28px !important;
+
+            box-shadow:
+                0 18px 45px rgba(0, 0, 0, 0.28),
+                0 0 30px rgba(52, 120, 246, 0.05) !important;
+
+            position: relative;
+            overflow: hidden;
+
+            isolation: isolate;
+        }
+
+
+        /* Subtle medical-tech glow inside the card */
+
+        .history-page .empty-history::before {
+            content: "";
+            position: absolute;
+
+            width: 220px;
+            height: 220px;
+
+            top: -100px;
+            right: -70px;
+
+            background: radial-gradient(
+                circle,
+                rgba(22, 166, 161, 0.16),
+                transparent 70%
+            );
+
+            pointer-events: none;
+
+            z-index: -1;
+        }
+
+
+        .history-page .empty-history::after {
+            content: "";
+            position: absolute;
+
+            width: 180px;
+            height: 180px;
+
+            bottom: -100px;
+            left: -60px;
+
+            background: radial-gradient(
+                circle,
+                rgba(123, 97, 255, 0.12),
+                transparent 70%
+            );
+
+            pointer-events: none;
+
+            z-index: -1;
+        }
+
+
+        /* Heading inside the card */
+
+        .history-page .empty-history h2 {
+            color: #f4f7ff !important;
+
+            position: relative;
+            z-index: 2;
+
+            text-shadow:
+                0 2px 10px rgba(0, 0, 0, 0.25);
+        }
+
+
+        /* Description inside the card */
+
+        .history-page .empty-history p {
+            color: #aebbd0 !important;
+
+            position: relative;
+            z-index: 2;
+
+            line-height: 1.7;
+
+            text-shadow:
+                0 1px 5px rgba(0, 0, 0, 0.20);
+        }
+
+
+        /* Make sure every nested element stays readable */
+
+        .history-page .empty-history * {
+            color: inherit;
+        }
+
+
+        /* Keep the lock icon visible */
+
+        .history-page .empty-history h2::first-letter {
+            color: #ffffff;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">🤖 AI Health Assistant</div>
+
+    <nav>
+        <a href="index.html" data-i18n="home">Home</a>
+        <a href="dashboard.html" data-i18n="dashboard">Dashboard</a>
+        <a href="history.html" data-i18n="history">History</a>
+        <a href="profile.html" data-i18n="profile">Profile</a>
+    </nav>
+
+</header>
+
+
+<main class="history-page">
+
+    <div class="history-header">
+
+        <div>
+
+            <h1 data-i18n="assessmentHistory">
+                📈 Assessment History
+            </h1>
+
+            <p data-i18n="viewPreviousAssessments">
+                View your previous AI health assessments.
+            </p>
+
+        </div>
+
+
+        <a
+            href="assessment.html"
+            class="primary-btn"
+            data-i18n="newAssessment"
+        >
+            + New Assessment
+        </a>
+
+    </div>
+
+
+    <!-- HISTORY SUMMARY -->
+
+    <section class="history-summary">
+
+        <div class="history-stat">
+
+            <span>📋</span>
+
+            <h2 id="totalAssessments">
+                0
+            </h2>
+
+            <p data-i18n="totalAssessments">
+                Total Assessments
+            </p>
+
+        </div>
+
+
+        <div class="history-stat">
+
+            <span>🟢</span>
+
+            <h2 id="lowRisk">
+                0
+            </h2>
+
+            <p data-i18n="lowRisk">
+                Low Risk
+            </p>
+
+        </div>
+
+
+        <div class="history-stat">
+
+            <span>🟡</span>
+
+            <h2 id="moderateRisk">
+                0
+            </h2>
+
+            <p data-i18n="moderateRisk">
+                Moderate Risk
+            </p>
+
+        </div>
+
+
+        <div class="history-stat">
+
+            <span>🔴</span>
+
+            <h2 id="highRisk">
+                0
+            </h2>
+
+            <p data-i18n="highRisk">
+                High Risk
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PREVIOUS ASSESSMENTS -->
+
+    <section class="history-list">
+
+        <h2 data-i18n="previousAssessments">
+            Previous Assessments
+        </h2>
+
+        <div id="historyContainer"></div>
+
+    </section>
+
+
+    <!-- PRIVACY / INFORMATION -->
+
+    <section class="empty-history">
+
+        <h2 data-i18n="yourHealthData">
+            🔒 Your Health Data
+        </h2>
+
+        <p data-i18n="healthDataDescription">
+            Your assessment history is intended to help you review
+            previous AI-generated educational guidance.
+        </p>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <p>
+        © 2026 AI Health Assistant
+    </p>
+
+    <p data-i18n="footerDisclaimer">
+        For educational purposes only. Consult a qualified healthcare
+        professional for medical advice.
+    </p>
+
+</footer>
+
+
+<script>
+
+    // ==========================================
+    // GET CURRENT ASSESSMENT DATA
+    // ==========================================
+
+    const symptoms =
+        localStorage.getItem("userSymptoms") || "";
+
+    const duration =
+        localStorage.getItem("userDuration") || "";
+
+    const severity =
+        localStorage.getItem("userSeverity") || "";
+
+    const fever =
+        localStorage.getItem("fever") || "";
+
+    const otherSymptoms =
+        localStorage.getItem("otherSymptoms") || "";
+
+    const symptomChange =
+        localStorage.getItem("symptomChange") || "";
+
+
+    // ==========================================
+    // CREATE UNIQUE SIGNATURE
+    // ==========================================
+
+    const signature =
+        symptoms + "|" +
+        duration + "|" +
+        severity + "|" +
+        fever + "|" +
+        otherSymptoms + "|" +
+        symptomChange;
+
+
+    // ==========================================
+    // GET SAVED HISTORY
+    // ==========================================
+
+    let history =
+        JSON.parse(
+            localStorage.getItem("assessmentHistory") || "[]"
+        );
+
+
+    // ==========================================
+    // ADD CURRENT ASSESSMENT IF NEW
+    // ==========================================
+
+    if (symptoms.trim() !== "") {
+
+        const alreadyExists =
+            history.some(function(item) {
+
+                return item.signature === signature;
+
+            });
+
+
+        if (!alreadyExists) {
+
+            history.push({
+
+                signature: signature,
+
+                symptoms: symptoms,
+
+                duration: duration,
+
+                severity: severity,
+
+                fever: fever,
+
+                otherSymptoms: otherSymptoms,
+
+                symptomChange: symptomChange,
+
+                date: new Date().toLocaleString()
+
+            });
+
+
+            localStorage.setItem(
+                "assessmentHistory",
+                JSON.stringify(history)
+            );
+
+        }
+
+    }
+
+
+    // ==========================================
+    // SUMMARY NUMBERS
+    // ==========================================
+
+    document.getElementById("totalAssessments").innerText =
+        history.length;
+
+
+    let lowCount = 0;
+    let moderateCount = 0;
+    let highCount = 0;
+
+
+    history.forEach(function(item) {
+
+        if (item.severity === "severe") {
+
+            highCount++;
+
+        }
+
+        else if (
+            item.severity === "moderate" ||
+            item.fever === "yes" ||
+            item.symptomChange === "worse"
+        ) {
+
+            moderateCount++;
+
+        }
+
+        else {
+
+            lowCount++;
+
+        }
+
+    });
+
+
+    document.getElementById("lowRisk").innerText =
+        lowCount;
+
+    document.getElementById("moderateRisk").innerText =
+        moderateCount;
+
+    document.getElementById("highRisk").innerText =
+        highCount;
+
+
+    // ==========================================
+    // HISTORY TRANSLATIONS
+    // ==========================================
+
+    const language =
+        localStorage.getItem("userLanguage") || "english";
+
+
+    const historyText = {
+
+        english: {
+
+            noAssessments:
+                "No assessments available yet. Start a new assessment.",
+
+            healthAssessment:
+                "Health Assessment",
+
+            symptoms:
+                "Symptoms",
+
+            lowRisk:
+                "🟢 Low Risk",
+
+            moderateRisk:
+                "🟡 Moderate Risk",
+
+            highRisk:
+                "🔴 High Risk",
+
+            view:
+                "View",
+
+            assessmentNotFound:
+                "Assessment not found."
+
+        },
+
+
+        telugu: {
+
+            noAssessments:
+                "ఇంకా ఎలాంటి అంచనాలు అందుబాటులో లేవు. కొత్త అంచనాను ప్రారంభించండి.",
+
+            healthAssessment:
+                "ఆరోగ్య అంచనా",
+
+            symptoms:
+                "లక్షణాలు",
+
+            lowRisk:
+                "🟢 తక్కువ ప్రమాదం",
+
+            moderateRisk:
+                "🟡 మధ్యస్థ ప్రమాదం",
+
+            highRisk:
+                "🔴 అధిక ప్రమాదం",
+
+            view:
+                "చూడండి",
+
+            assessmentNotFound:
+                "అంచనా కనుగొనబడలేదు."
+
+        },
+
+
+        hindi: {
+
+            noAssessments:
+                "अभी कोई मूल्यांकन उपलब्ध नहीं है। एक नया मूल्यांकन शुरू करें।",
+
+            healthAssessment:
+                "स्वास्थ्य मूल्यांकन",
+
+            symptoms:
+                "लक्षण",
+
+            lowRisk:
+                "🟢 कम जोखिम",
+
+            moderateRisk:
+                "🟡 मध्यम जोखिम",
+
+            highRisk:
+                "🔴 उच्च जोखिम",
+
+            view:
+                "देखें",
+
+            assessmentNotFound:
+                "मूल्यांकन नहीं मिला।"
+
+        }
+
+    };
+
+
+    const text =
+        historyText[language] ||
+        historyText.english;
+
+
+    // ==========================================
+    // DISPLAY HISTORY CARDS
+    // ==========================================
+
+    const container =
+        document.getElementById("historyContainer");
+
+
+    if (history.length === 0) {
+
+        container.innerHTML =
+            "<p>" +
+            text.noAssessments +
+            "</p>";
+
+    }
+
+    else {
+
+        history
+            .slice()
+            .reverse()
+            .forEach(function(item) {
+
+                let riskText =
+                    text.lowRisk;
+
+                let riskClass =
+                    "low";
+
+
+                if (
+                    item.severity === "severe"
+                ) {
+
+                    riskText =
+                        text.highRisk;
+
+                    riskClass =
+                        "moderate";
+
+                }
+
+                else if (
+                    item.severity === "moderate" ||
+                    item.fever === "yes" ||
+                    item.symptomChange === "worse"
+                ) {
+
+                    riskText =
+                        text.moderateRisk;
+
+                    riskClass =
+                        "moderate";
+
+                }
+
+
+                const card =
+                    document.createElement("div");
+
+
+                card.className =
+                    "history-card";
+
+
+                card.innerHTML = `
+
+                    <div class="history-icon">
+                        🩺
+                    </div>
+
+                    <div class="history-info">
+
+                        <h3>
+                            ${text.healthAssessment}
+                        </h3>
+
+                        <p>
+                            ${text.symptoms}: ${item.symptoms}
+                        </p>
+
+                        <span>
+                            ${item.date}
+                        </span>
+
+                    </div>
+
+                    <div class="history-risk ${riskClass}">
+                        ${riskText}
+                    </div>
+
+                    <button
+                        class="view-btn"
+                        onclick="viewAssessment(${history.indexOf(item)})"
+                    >
+                        ${text.view}
+                    </button>
+
+                `;
+
+
+                container.appendChild(card);
+
+            });
+
+    }
+
+
+    // ==========================================
+    // VIEW OLD ASSESSMENT
+    // ==========================================
+
+    function viewAssessment(index) {
+
+        const history =
+            JSON.parse(
+                localStorage.getItem("assessmentHistory") || "[]"
+            );
+
+
+        const item =
+            history[index];
+
+
+        if (!item) {
+
+            alert(text.assessmentNotFound);
+
+            return;
+
+        }
+
+
+        localStorage.setItem(
+            "userSymptoms",
+            item.symptoms || ""
+        );
+
+
+        localStorage.setItem(
+            "userDuration",
+            item.duration || ""
+        );
+
+
+        localStorage.setItem(
+            "userSeverity",
+            item.severity || ""
+        );
+
+
+        localStorage.setItem(
+            "fever",
+            item.fever || ""
+        );
+
+
+        localStorage.setItem(
+            "otherSymptoms",
+            item.otherSymptoms || ""
+        );
+
+
+        localStorage.setItem(
+            "symptomChange",
+            item.symptomChange || ""
+        );
+
+
+        localStorage.setItem(
+            "medicineTaken",
+            item.medicineTaken || ""
+        );
+
+
+        window.location.href =
+            "result.html";
+
+    }
+
+</script>
+
+
+<script src="js/script.js"></script>
+
+
+<script>
+    checkLogin();
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profile - AI Health Assistant</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">🤖 AI Health Assistant</div>
+
+    <nav>
+        <a href="index.html" data-i18n="home">Home</a>
+        <a href="dashboard.html" data-i18n="dashboard">Dashboard</a>
+        <a href="history.html" data-i18n="history">History</a>
+        <a href="profile.html" data-i18n="profile">Profile</a>
+    </nav>
+
+</header>
+
+
+<main class="profile-page">
+
+    <div class="profile-header">
+
+        <h1 data-i18n="myProfile">
+            👤 My Profile
+        </h1>
+
+        <p data-i18n="manageProfile">
+            Manage your personal information and preferences.
+        </p>
+
+    </div>
+
+
+    <!-- PROFILE -->
+
+    <section class="profile-card">
+
+        <div class="profile-avatar">
+            👤
+        </div>
+
+
+        <h2 data-i18n="yourProfile">
+            Your Profile
+        </h2>
+
+
+        <p
+            class="profile-subtitle"
+            data-i18n="profileSubtitle"
+        >
+            Keep your information updated for more personalized guidance.
+        </p>
+
+
+        <form id="profileForm">
+
+            <label
+                for="profileName"
+                data-i18n="fullName"
+            >
+                Full Name
+            </label>
+
+            <input
+                type="text"
+                id="profileName"
+                placeholder="Enter your name"
+                data-i18n-placeholder="namePlaceholder"
+                required
+            >
+
+
+            <label
+                for="profileEmail"
+                data-i18n="emailAddress"
+            >
+                Email Address
+            </label>
+
+            <input
+                type="email"
+                id="profileEmail"
+                placeholder="Enter your email"
+                data-i18n-placeholder="emailPlaceholder"
+            >
+
+
+            <div class="form-row">
+
+                <div>
+
+                    <label
+                        for="profileAge"
+                        data-i18n="age"
+                    >
+                        Age
+                    </label>
+
+                    <input
+                        type="number"
+                        id="profileAge"
+                        placeholder="Age"
+                        data-i18n-placeholder="agePlaceholder"
+                        min="1"
+                        max="120"
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label
+                        for="profileGender"
+                        data-i18n="gender"
+                    >
+                        Gender
+                    </label>
+
+                    <select id="profileGender">
+
+                        <option
+                            value=""
+                            data-i18n="selectGender"
+                        >
+                            Select Gender
+                        </option>
+
+                        <option
+                            value="female"
+                            data-i18n="female"
+                        >
+                            Female
+                        </option>
+
+                        <option
+                            value="male"
+                            data-i18n="male"
+                        >
+                            Male
+                        </option>
+
+                        <option
+                            value="other"
+                            data-i18n="other"
+                        >
+                            Other
+                        </option>
+
+                        <option
+                            value="prefer_not"
+                            data-i18n="preferNotToSay"
+                        >
+                            Prefer not to say
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <label
+                for="profileLanguage"
+                data-i18n="preferredLanguage"
+            >
+                Preferred Language
+            </label>
+
+
+            <select id="profileLanguage">
+
+                <option
+                    value="english"
+                    data-i18n="english"
+                >
+                    English
+                </option>
+
+                <option
+                    value="telugu"
+                    data-i18n="telugu"
+                >
+                    Telugu
+                </option>
+
+                <option
+                    value="hindi"
+                    data-i18n="hindi"
+                >
+                    Hindi
+                </option>
+
+            </select>
+
+
+            <label
+                for="profileHealthInfo"
+                data-i18n="healthInformationOptional"
+            >
+                Health Information (Optional)
+            </label>
+
+
+            <textarea
+                id="profileHealthInfo"
+                rows="4"
+                placeholder="Add any general information you want the AI assistant to consider..."
+                data-i18n-placeholder="healthInfoPlaceholder"
+            ></textarea>
+
+
+            <button
+                type="submit"
+                class="primary-btn"
+                data-i18n="saveChanges"
+            >
+                Save Changes
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- ACCOUNT SECURITY -->
+
+    <section class="profile-security">
+
+        <h2 data-i18n="accountSecurity">
+            🔐 Account Security
+        </h2>
+
+
+        <div class="security-item">
+
+            <div>
+
+                <h3 data-i18n="password">
+                    Password
+                </h3>
+
+                <p data-i18n="passwordSecurityText">
+                    Keep your account secure with a strong password.
+                </p>
+
+            </div>
+
+
+            <a
+                href="forgot_password.html"
+                class="secondary-btn"
+                data-i18n="changePassword"
+            >
+                Change Password
+            </a>
+
+        </div>
+
+
+        <div class="security-item">
+
+            <div>
+
+                <h3 data-i18n="logout">
+                    Logout
+                </h3>
+
+                <p data-i18n="logoutText">
+                    Sign out from your AI Health Assistant account.
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="secondary-btn"
+                onclick="logoutUser()"
+                data-i18n="logout"
+            >
+                Logout
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRIVACY NOTICE -->
+
+    <div class="medical-disclaimer">
+
+        <strong data-i18n="privacyNotice">
+            ⚠️ Privacy Notice
+        </strong>
+
+        <p data-i18n="privacyNoticeText">
+            Your information should be handled securely and used only
+            for providing educational health guidance.
+        </p>
+
+    </div>
+
+</main>
+
+
+<footer>
+
+    <p>
+        © 2026 AI Health Assistant
+    </p>
+
+    <p data-i18n="footerDisclaimer">
+        For educational purposes only. Consult a qualified healthcare
+        professional for medical advice.
+    </p>
+
+</footer>
+
+
+<script>
+
+    // ==========================================
+    // LOAD SAVED PROFILE INFORMATION
+    // ==========================================
+
+    document.getElementById("profileName").value =
+        localStorage.getItem("userName") || "";
+
+
+    document.getElementById("profileEmail").value =
+        localStorage.getItem("userEmail") || "";
+
+
+    document.getElementById("profileAge").value =
+        localStorage.getItem("userAge") || "";
+
+
+    document.getElementById("profileGender").value =
+        localStorage.getItem("userGender") || "";
+
+
+    document.getElementById("profileLanguage").value =
+        localStorage.getItem("userLanguage") || "english";
+
+
+    document.getElementById("profileHealthInfo").value =
+        localStorage.getItem("healthInformation") || "";
+
+
+    // ==========================================
+    // SAVE PROFILE INFORMATION
+    // ==========================================
+
+    document.getElementById("profileForm").addEventListener(
+        "submit",
+        function(event) {
+
+            event.preventDefault();
+
+
+            localStorage.setItem(
+                "userName",
+                document.getElementById("profileName").value.trim()
+            );
+
+
+            localStorage.setItem(
+                "userEmail",
+                document.getElementById("profileEmail").value.trim()
+            );
+
+
+            localStorage.setItem(
+                "userAge",
+                document.getElementById("profileAge").value
+            );
+
+
+            localStorage.setItem(
+                "userGender",
+                document.getElementById("profileGender").value
+            );
+
+
+            localStorage.setItem(
+                "userLanguage",
+                document.getElementById("profileLanguage").value
+            );
+
+
+            localStorage.setItem(
+                "healthInformation",
+                document.getElementById("profileHealthInfo").value.trim()
+            );
+
+
+            const language =
+                document.getElementById("profileLanguage").value;
+
+
+            const messages = {
+
+                english:
+                    "Profile saved successfully! ✅",
+
+                telugu:
+                    "ప్రొఫైల్ విజయవంతంగా సేవ్ చేయబడింది! ✅",
+
+                hindi:
+                    "प्रोफ़ाइल सफलतापूर्वक सेव हो गई! ✅"
+
+            };
+
+
+            alert(
+                messages[language] ||
+                messages.english
+            );
+
+        }
+    );
+
+
+    // ==========================================
+    // LOGOUT
+    // ==========================================
+
+    function logoutUser() {
+
+        const language =
+            localStorage.getItem("userLanguage") ||
+            "english";
+
+
+        const messages = {
+
+            english:
+                "You have been logged out successfully.",
+
+            telugu:
+                "మీరు విజయవంతంగా లాగ్ అవుట్ అయ్యారు.",
+
+            hindi:
+                "आप सफलतापूर्वक लॉग आउट हो गए हैं।"
+
+        };
+
+
+        localStorage.removeItem("userName");
+        localStorage.removeItem("userEmail");
+        localStorage.removeItem("userPassword");
+        localStorage.removeItem("userAge");
+        localStorage.removeItem("userGender");
+        localStorage.removeItem("userLanguage");
+        localStorage.removeItem("healthInformation");
+
+
+        alert(
+            messages[language] ||
+            messages.english
+        );
+
+
+        window.location.href =
+            "login.html";
+
+    }
+
+</script>
+
+
+<script src="js/script.js"></script>
+
+
+<script>
+    checkLogin();
+</script>
+
+
+</body>
+</html>

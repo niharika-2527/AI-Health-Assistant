@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign Up - AI Health Assistant</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Signup-only password validation styles -->
+    <style>
+
+        /* ==========================================
+           PASSWORD REQUIREMENTS
+           ========================================== */
+
+        #passwordRules {
+            margin-top: 10px;
+            margin-bottom: 15px;
+            padding: 12px 14px;
+
+            border-radius: 12px;
+
+            background: rgba(255, 255, 255, 0.04);
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+
+        .password-rule {
+            transition: 0.2s ease;
+        }
+
+
+        .password-rule.invalid {
+            color: #ff6b6b;
+        }
+
+
+        .password-rule.valid {
+            color: #16a6a1;
+        }
+
+
+        /* Password match message */
+
+        #passwordMatchMessage {
+            display: none;
+
+            margin-top: -5px;
+            margin-bottom: 15px;
+
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+
+        #passwordMatchMessage.match {
+            display: block;
+            color: #16a6a1;
+        }
+
+
+        #passwordMatchMessage.no-match {
+            display: block;
+            color: #ff6b6b;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="auth-page">
+
+        <div class="auth-box">
+
+            <div class="auth-logo">🤖</div>
+
+
+            <h1 data-i18n="createAccount">
+                Create Account
+            </h1>
+
+
+            <p data-i18n="signupSubtitle">
+                Start your AI Health Assistant journey
+            </p>
+
+
+            <form id="signupForm">
+
+                <!-- ==========================================
+                     FULL NAME
+                     ========================================== -->
+
+                <label
+                    for="signupName"
+                    data-i18n="fullName"
+                >
+                    Full Name
+                </label>
+
+
+                <input
+                    type="text"
+                    id="signupName"
+                    placeholder="Enter your full name"
+                    data-i18n-placeholder="namePlaceholder"
+                    required
+                >
+
+
+                <!-- ==========================================
+                     EMAIL
+                     ========================================== -->
+
+                <label
+                    for="signupEmail"
+                    data-i18n="emailAddress"
+                >
+                    Email Address
+                </label>
+
+
+                <input
+                    type="email"
+                    id="signupEmail"
+                    placeholder="Enter your email"
+                    data-i18n-placeholder="emailPlaceholder"
+                    required
+                >
+
+
+                <!-- ==========================================
+                     PASSWORD
+                     ========================================== -->
+
+                <label
+                    for="signupPassword"
+                    data-i18n="password"
+                >
+                    Password
+                </label>
+
+
+                <input
+                    type="password"
+                    id="signupPassword"
+                    placeholder="Create a password"
+                    data-i18n-placeholder="createPasswordPlaceholder"
+                    minlength="8"
+                    maxlength="64"
+                    autocomplete="new-password"
+                    required
+                >
+
+
+                <!-- PASSWORD REQUIREMENTS -->
+
+                <div id="passwordRules">
+
+                    <div
+                        id="ruleLength"
+                        class="password-rule invalid"
+                    >
+                        ❌ 8–64 characters
+                    </div>
+
+
+                    <div
+                        id="ruleUpper"
+                        class="password-rule invalid"
+                    >
+                        ❌ One uppercase letter
+                    </div>
+
+
+                    <div
+                        id="ruleLower"
+                        class="password-rule invalid"
+                    >
+                        ❌ One lowercase letter
+                    </div>
+
+
+                    <div
+                        id="ruleNumber"
+                        class="password-rule invalid"
+                    >
+                        ❌ One number
+                    </div>
+
+
+                    <div
+                        id="ruleSpecial"
+                        class="password-rule invalid"
+                    >
+                        ❌ One special character
+                    </div>
+
+
+                    <div
+                        id="ruleSpace"
+                        class="password-rule invalid"
+                    >
+                        ❌ No spaces
+                    </div>
+
+                </div>
+
+
+                <!-- ==========================================
+                     CONFIRM PASSWORD
+                     ========================================== -->
+
+                <label
+                    for="confirmPassword"
+                    data-i18n="confirmPassword"
+                >
+                    Confirm Password
+                </label>
+
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm your password"
+                    data-i18n-placeholder="confirmPasswordPlaceholder"
+                    autocomplete="new-password"
+                    required
+                >
+
+
+                <div id="passwordMatchMessage"></div>
+
+
+                <!-- ==========================================
+                     TERMS
+                     ========================================== -->
+
+                <label class="terms">
+
+                    <input
+                        type="checkbox"
+                        required
+                    >
+
+
+                    <span data-i18n="agreeTerms">
+                        I agree to the Terms & Privacy Policy
+                    </span>
+
+                </label>
+
+
+                <!-- ==========================================
+                     CREATE ACCOUNT BUTTON
+                     ========================================== -->
+
+                <button
+    type="submit"
+    class="primary-btn"
+>
+    Create Account
+</button>
+
+            </form>
+
+
+            <!-- ==========================================
+                 LOGIN LINK
+                 ========================================== -->
+
+            <p class="signup-text">
+
+                <span data-i18n="alreadyHaveAccount">
+                    Already have an account?
+                </span>
+
+
+                <a
+                    href="login.html"
+                    data-i18n="login"
+                >
+                    Login
+                </a>
+
+            </p>
+
+
+            <!-- ==========================================
+                 BACK HOME
+                 ========================================== -->
+
+            <a
+                href="index.html"
+                class="back-home"
+                data-i18n="backHome"
+            >
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Existing project JavaScript -->
+    <script src="js/script.js"></script>
+
+
+    <!-- ==========================================
+         STRICT PASSWORD VALIDATION
+         ========================================== -->
+
+    <script>
+
+        const signupPassword =
+            document.getElementById("signupPassword");
+
+
+        const confirmPassword =
+            document.getElementById("confirmPassword");
+
+
+        const signupFormValidation =
+    document.getElementById("signupForm");
+
+
+        const passwordMatchMessage =
+            document.getElementById(
+                "passwordMatchMessage"
+            );
+
+
+        // ==========================================
+        // UPDATE INDIVIDUAL PASSWORD RULE
+        // ==========================================
+
+        function updatePasswordRule(
+            elementId,
+            isValid,
+            text
+        ) {
+
+            const element =
+                document.getElementById(elementId);
+
+
+            if (!element) {
+                return;
+            }
+
+
+            if (isValid) {
+
+                element.textContent =
+                    "✓ " + text;
+
+                element.classList.remove(
+                    "invalid"
+                );
+
+                element.classList.add(
+                    "valid"
+                );
+
+            }
+
+            else {
+
+                element.textContent =
+                    "❌ " + text;
+
+                element.classList.remove(
+                    "valid"
+                );
+
+                element.classList.add(
+                    "invalid"
+                );
+
+            }
+
+        }
+
+
+        // ==========================================
+        // CHECK PASSWORD RULES
+        // ==========================================
+
+        function checkPasswordRules() {
+
+            const password =
+                signupPassword.value;
+
+
+            // 8–64 characters
+            const validLength =
+                password.length >= 8 &&
+                password.length <= 64;
+
+
+            // At least one uppercase
+            const hasUppercase =
+                /[A-Z]/.test(password);
+
+
+            // At least one lowercase
+            const hasLowercase =
+                /[a-z]/.test(password);
+
+
+            // At least one number
+            const hasNumber =
+                /[0-9]/.test(password);
+
+
+            // At least one special character
+            const hasSpecial =
+                /[^A-Za-z0-9\s]/.test(password);
+
+
+            // No spaces
+            const hasNoSpaces =
+                !/\s/.test(password);
+
+
+            updatePasswordRule(
+                "ruleLength",
+                validLength,
+                "8–64 characters"
+            );
+
+
+            updatePasswordRule(
+                "ruleUpper",
+                hasUppercase,
+                "One uppercase letter"
+            );
+
+
+            updatePasswordRule(
+                "ruleLower",
+                hasLowercase,
+                "One lowercase letter"
+            );
+
+
+            updatePasswordRule(
+                "ruleNumber",
+                hasNumber,
+                "One number"
+            );
+
+
+            updatePasswordRule(
+                "ruleSpecial",
+                hasSpecial,
+                "One special character"
+            );
+
+
+            updatePasswordRule(
+                "ruleSpace",
+                hasNoSpaces,
+                "No spaces"
+            );
+
+
+            return (
+                validLength &&
+                hasUppercase &&
+                hasLowercase &&
+                hasNumber &&
+                hasSpecial &&
+                hasNoSpaces
+            );
+
+        }
+
+
+        // ==========================================
+        // CHECK PASSWORD MATCH
+        // ==========================================
+
+        function checkPasswordMatch() {
+
+            const password =
+                signupPassword.value;
+
+
+            const confirm =
+                confirmPassword.value;
+
+
+            // Don't show a message when confirm
+            // password field is still empty.
+
+            if (confirm.length === 0) {
+
+                passwordMatchMessage.style.display =
+                    "none";
+
+                passwordMatchMessage.textContent =
+                    "";
+
+                passwordMatchMessage.className =
+                    "";
+
+                return false;
+
+            }
+
+
+            if (password === confirm) {
+
+                passwordMatchMessage.style.display =
+                    "block";
+
+                passwordMatchMessage.textContent =
+                    "✓ Passwords match";
+
+                passwordMatchMessage.className =
+                    "match";
+
+                return true;
+
+            }
+
+
+            passwordMatchMessage.style.display =
+                "block";
+
+            passwordMatchMessage.textContent =
+                "❌ Passwords do not match";
+
+            passwordMatchMessage.className =
+                "no-match";
+
+            return false;
+
+        }
+
+
+        // ==========================================
+        // LIVE PASSWORD VALIDATION
+        // ==========================================
+
+        signupPassword.addEventListener(
+            "input",
+            function() {
+
+                checkPasswordRules();
+
+                checkPasswordMatch();
+
+            }
+        );
+
+
+        // ==========================================
+        // LIVE CONFIRM PASSWORD VALIDATION
+        // ==========================================
+
+        confirmPassword.addEventListener(
+            "input",
+            function() {
+
+                checkPasswordMatch();
+
+            }
+        );
+
+
+        // ==========================================
+        // FORM SUBMISSION VALIDATION
+        // ==========================================
+
+        signupFormValidation.addEventListener(
+    "submit",
+            function(event) {
+
+                const passwordIsValid =
+                    checkPasswordRules();
+
+
+                const passwordsMatch =
+                    checkPasswordMatch();
+
+
+                // Stop signup if password rules
+                // are not satisfied.
+
+                if (!passwordIsValid) {
+
+                    event.preventDefault();
+
+                    alert(
+                        "Please create a password that meets all the password requirements."
+                    );
+
+                    signupPassword.focus();
+
+                    return;
+
+                }
+
+
+                // Stop signup if passwords don't match.
+
+                if (!passwordsMatch) {
+
+                    event.preventDefault();
+
+                    alert(
+                        "Passwords do not match."
+                    );
+
+                    confirmPassword.focus();
+
+                    return;
+
+                }
+
+            }
+        );
+
+
+        // ==========================================
+        // INITIAL PASSWORD STATE
+        // ==========================================
+
+        checkPasswordRules();
+
+    </script>
+
+
+</body>
+
+</html>
