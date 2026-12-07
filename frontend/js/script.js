@@ -1067,7 +1067,7 @@ async function analyzeHealthWithAI() {
 
         const response =
             await fetch(
-                "http://127.0.0.1:5000/api/analyze",
+                "https://ai-health-assistant-1-3af3.onrender.com/api/analyze",
                 {
                     method: "POST",
 
