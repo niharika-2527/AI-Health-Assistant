@@ -1067,7 +1067,7 @@ async function analyzeHealthWithAI() {
 
         const response =
             await fetch(
-                "https://ai-health-assistant-1-3af3.onrender.com/api/analyze",
+                "https://ai-health-assistant-oregon.onrender.com/api/analyze",
                 {
                     method: "POST",
 
@@ -1660,7 +1660,7 @@ async function analyzeHealthWithAI() {
 
         const response =
             await fetch(
-                "https://ai-health-assistant-1-3af3.onrender.com/api/analyze",
+                "https://ai-health-assistant-oregon.onrender.com/api/analyze",
                 {
                     method: "POST",
 
